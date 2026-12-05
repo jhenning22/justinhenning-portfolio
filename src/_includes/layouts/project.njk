@@ -94,7 +94,10 @@ hideHamburger: false
     <div class="project-stills">
         {% for still in project.stills %}
         <button type="button" class="project-still" data-index="{{ loop.index0 }}" aria-label="View still {{ loop.index }}">
-            <img src="{{ still }}" alt="{{ project.title | striptags }} still {{ loop.index }}" loading="lazy">
+            <picture>
+                <source srcset="{{ still | replace('.jpg', '-sm.webp') }}" type="image/webp">
+                <img src="{{ still }}" alt="{{ project.title | striptags }} still {{ loop.index }}" loading="lazy">
+            </picture>
         </button>
         {% endfor %}
     </div>
@@ -523,9 +526,15 @@ hideHamburger: false
         const img = document.getElementById('stillsImage');
         let current = 0;
 
+        // Full-size WebP in the lightbox, JPG if WebP fails
+        img.addEventListener('error', () => {
+            const jpg = stills[current];
+            if (img.src.indexOf(jpg) === -1) img.src = jpg;
+        });
+
         function show(i) {
             current = (i + stills.length) % stills.length;
-            img.src = stills[current];
+            img.src = stills[current].replace('.jpg', '.webp');
         }
         function open(i) { show(i); lightbox.classList.add('active'); document.body.style.overflow = 'hidden'; }
         function close() { lightbox.classList.remove('active'); document.body.style.overflow = ''; }
