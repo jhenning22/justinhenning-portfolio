@@ -74,7 +74,7 @@ hideHamburger: false
         <div class="project-details-left">
             {% if project.detailsLeft %}
                 {% for detail in project.detailsLeft %}
-                <p><strong>{{ detail[0] }}:</strong> {{ detail[1] }}</p>
+                <p><strong>{{ detail[0] }}:</strong> {{ detail[1] | safe }}</p>
                 {% endfor %}
             {% endif %}
         </div>
@@ -82,10 +82,27 @@ hideHamburger: false
         <div class="project-details-right">
             {% if project.detailsRight %}
                 {% for detail in project.detailsRight %}
-                <p><strong>{{ detail[0] }}:</strong> {{ detail[1] }}</p>
+                <p><strong>{{ detail[0] }}:</strong> {{ detail[1] | safe }}</p>
                 {% endfor %}
             {% endif %}
         </div>
+    </div>
+    {% endif %}
+
+    <!-- Stills Grid (conditional, below details) -->
+    {% if project.stills %}
+    <div class="project-stills">
+        {% for still in project.stills %}
+        <button type="button" class="project-still" data-index="{{ loop.index0 }}" aria-label="View still {{ loop.index }}">
+            <img src="{{ still }}" alt="{{ project.title | striptags }} still {{ loop.index }}" loading="lazy">
+        </button>
+        {% endfor %}
+    </div>
+    <div class="gallery-lightbox" id="stillsLightbox">
+        <button class="lightbox-close" id="stillsClose" aria-label="Close">×</button>
+        <button class="gallery-arrow gallery-arrow-left" id="stillsPrev" aria-label="Previous still">‹</button>
+        <img src="" alt="" class="lightbox-image" id="stillsImage">
+        <button class="gallery-arrow gallery-arrow-right" id="stillsNext" aria-label="Next still">›</button>
     </div>
     {% endif %}
 
@@ -494,6 +511,49 @@ hideHamburger: false
                 touchEndX = e.changedTouches[0].screenX;
                 handleSwipe();
             });
+        });
+    })();
+    {% endif %}
+
+    // Stills grid lightbox
+    {% if project.stills %}
+    (function() {
+        const stills = {{ project.stills | dump | safe }};
+        const lightbox = document.getElementById('stillsLightbox');
+        const img = document.getElementById('stillsImage');
+        let current = 0;
+
+        function show(i) {
+            current = (i + stills.length) % stills.length;
+            img.src = stills[current];
+        }
+        function open(i) { show(i); lightbox.classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function close() { lightbox.classList.remove('active'); document.body.style.overflow = ''; }
+
+        document.querySelectorAll('.project-still').forEach(btn => {
+            btn.addEventListener('click', () => open(parseInt(btn.dataset.index, 10)));
+        });
+        document.getElementById('stillsClose').addEventListener('click', close);
+        document.getElementById('stillsPrev').addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
+        document.getElementById('stillsNext').addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
+
+        // Capture phase so arrows/Escape drive the lightbox instead of project navigation
+        window.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'ArrowLeft') show(current - 1);
+            else if (e.key === 'ArrowRight') show(current + 1);
+            else if (e.key === 'Escape') close();
+            else return;
+            e.preventDefault();
+            e.stopPropagation();
+        }, true);
+
+        let startX = 0;
+        lightbox.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].screenX; });
+        lightbox.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - startX;
+            if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
         });
     })();
     {% endif %}

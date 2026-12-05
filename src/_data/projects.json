@@ -109,6 +109,60 @@
       }
     },
     {
+      "id": 34,
+      "slug": "terri-richard",
+      "title": "TERRI & RICHARD",
+      "subtitle": "Documentary Short",
+      "category": "film",
+      "vimeoId": "1252919249",
+      "thumbnail": "/media/thumbnails/terri-richard.jpg",
+      "preview": "/media/previews/terri-richard.mp4",
+      "active": true,
+      "large": false,
+      "detailsLeft": [
+        [
+          "Directed by",
+          "Alex Bijan Zandi"
+        ],
+        [
+          "Synopsis",
+          "In 1960s New York City, Terri Thal was a manager of folk musicians, including Bob Dylan, while Richard Kostelanetz was a pioneer in the literary avant-garde. Now, sixty years later, they’ve met online and fallen in love. On Richard’s 84th Birthday, they poetically reflect on their legacy and mortality while embracing the beauty and intimacy of their shared present."
+        ],
+        [
+          "Featuring",
+          "<a href=\"https://shop.bobdylancenter.com/products/my-greenwich-village-dave-bob-and-me?srsltid=AfmBOoptyuZJMaZKS_zWGmw_HuLVKGFyzK-eOGppjI4IOul23R9WyUrc/\" target=\"_blank\" rel=\"noopener noreferrer\">Terri Thal</a> and <a href=\"https://en.wikipedia.org/wiki/Richard_Kostelanetz\" target=\"_blank\" rel=\"noopener noreferrer\">Richard Kostelanetz</a>"
+        ]
+      ],
+      "detailsRight": [
+        [
+          "Year",
+          "2026"
+        ],
+        [
+          "Runtime",
+          "17 min"
+        ],
+        [
+          "Supported by",
+          "<a href=\"https://www.jeromefdn.org/jerome-hill-artist-fellows-2023-25#film-video\" target=\"_blank\" rel=\"noopener noreferrer\">Jerome Foundation Artist Fellowship</a>"
+        ],
+        [
+          "Official Selection",
+          "AFI FEST 2026<br>DOC NYC 2026<br>New/Next Film Festival 2026<br>Bend Film Festival 2026<br>New Hampshire Film Festival 2026"
+        ]
+      ],
+      "stills": [
+        "/media/gallery/terri-richard/still-01.jpg",
+        "/media/gallery/terri-richard/still-02.jpg",
+        "/media/gallery/terri-richard/still-03.jpg",
+        "/media/gallery/terri-richard/still-04.jpg",
+        "/media/gallery/terri-richard/still-05.jpg",
+        "/media/gallery/terri-richard/still-06.jpg",
+        "/media/gallery/terri-richard/still-07.jpg",
+        "/media/gallery/terri-richard/still-08.jpg"
+      ]
+    },
+    {
       "id": 2,
       "slug": "woodford-reserve",
       "title": "WOODFORD RESERVE",

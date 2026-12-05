@@ -648,6 +648,46 @@
             font-weight: 400;
         }
 
+        .project-details a {
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .project-details a:hover {
+            opacity: 0.6;
+        }
+
+        /* Stills grid (below details) */
+        .project-stills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .project-still {
+            display: block;
+            padding: 0;
+            border: none;
+            background: #000;
+            cursor: pointer;
+            aspect-ratio: 5 / 3;
+            overflow: hidden;
+        }
+
+        .project-still img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity .3s ease;
+        }
+
+        .project-still:hover img {
+            opacity: 0.8;
+        }
+
         /* Reviews Section */
         .project-reviews {
             max-width: 1920px;
@@ -886,6 +926,11 @@
             .project-details {
                 grid-template-columns: 1fr;
                 gap: 1.5rem;
+            }
+
+            .project-stills {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
             }
 
             .side-nav,
