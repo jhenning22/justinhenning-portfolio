@@ -4,6 +4,11 @@ const htmlmin = require("html-minifier-terser");
 
 module.exports = function(eleventyConfig) {
 
+  // Small WebP thumb for a gallery image: /media/gallery/<slug>/<file>.jpg -> /media/gallery/<slug>/thumbs/<file>.webp
+  eleventyConfig.addFilter("galleryThumb", function(src) {
+    return src.replace(/\/([^\/]+)\.jpe?g$/i, "/thumbs/$1.webp");
+  });
+
   // HTML minification transform
   eleventyConfig.addTransform("htmlmin", function(content, outputPath) {
     if (outputPath && outputPath.endsWith(".html")) {

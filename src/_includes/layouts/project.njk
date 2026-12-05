@@ -44,7 +44,7 @@ hideHamburger: false
         <div class="gallery-thumbnails" id="galleryThumbnails">
             {% for image in project.galleryImages %}
             <div class="gallery-thumbnail {% if loop.index0 == 0 %}active{% endif %}" data-index="{{ loop.index0 }}">
-                <img src="{{ image }}" alt="{{ project.title }} - Image {{ loop.index }}">
+                <img src="{{ image | galleryThumb }}" alt="{{ project.title }} - Image {{ loop.index }}" loading="lazy" decoding="async">
             </div>
             {% endfor %}
         </div>
@@ -243,7 +243,7 @@ hideHamburger: false
     const projects = [
         {% for p in projects.projects %}
         {% if p.active %}
-        { title: "{{ p.title | safe }}", category: "{{ p.category }}", slug: "{{ p.slug }}", thumbnail: "{{ p.thumbnail }}", preview: "{{ p.preview }}" }{% if not loop.last %},{% endif %}
+        { title: "{{ p.title | safe }}", category: "{{ p.category }}", slug: "{{ p.slug }}", thumbnail: "{{ p.thumbnail | replace('.jpg', '.webp') }}", preview: "{{ p.preview }}" }{% if not loop.last %},{% endif %}
         {% endif %}
         {% endfor %}
     ];
