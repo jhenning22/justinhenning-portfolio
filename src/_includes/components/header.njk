@@ -7,15 +7,6 @@
         <span></span>
     </button>
     {% endif %}
-    <div class="header-left">
-        {% if isMainPage %}
-        <a href="/#all" class="nav-link" id="workLink">WORK</a>
-        {% elif isProjectPage %}
-        <a href="/#all" class="nav-link" id="workLink">WORK</a>
-        {% else %}
-        <a href="/#all" class="nav-link" id="workLink">WORK</a>
-        {% endif %}
-    </div>
     <div class="header-center">
         <a href="{% if isProjectPage %}../../{% elif isMainPage %}/{% else %}../{% endif %}" class="header-title-link" id="headerTitleLink">
             <h1>
@@ -25,10 +16,8 @@
         </a>
     </div>
     <div class="header-right">
-        <a href="{% if isProjectPage %}../../info.html{% elif isMainPage %}/info.html{% else %}../info.html{% endif %}" class="nav-link{% if page.url == '/info.html' %} active{% endif %}" id="infoLink">
-            <span class="info-full">INFORMATION</span>
-            <span class="info-short">INFO</span>
-        </a>
+        <a href="/#about" class="nav-link" id="aboutLink">ABOUT</a>
+        <a href="/#contact" class="nav-link" id="contactLink">CONTACT</a>
     </div>
 </header>
 
@@ -51,7 +40,8 @@
         </div>
         {% endif %}
         <div class="mobile-menu-section mobile-menu-pages">
-            <a href="{% if isProjectPage %}../../info.html{% elif isMainPage %}/info.html{% else %}../info.html{% endif %}" class="mobile-menu-btn" id="mobileInfoLink">INFORMATION</a>
+            <a href="/#about" class="mobile-menu-btn" id="mobileAboutLink">ABOUT</a>
+            <a href="/#contact" class="mobile-menu-btn" id="mobileContactLink">CONTACT</a>
             <a href="{% if isProjectPage %}../../photography.html{% elif isMainPage %}/photography.html{% else %}../photography.html{% endif %}" class="mobile-menu-btn">PHOTOGRAPHY</a>
         </div>
     </nav>

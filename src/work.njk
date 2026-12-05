@@ -49,7 +49,6 @@ heroProjects:
                     {% endfor %}
                 </nav>
             </div>
-            <p class="hero-credit" aria-live="polite"></p>
         </div>
 
         <button class="hero-cue" type="button" id="heroCue">
@@ -94,6 +93,8 @@ heroProjects:
         {% endfor %}
     </div>
 
+    {% include "components/about-contact.njk" %}
+
 </main>
 
 <!-- Pop-up full-screen player (Vimeo, custom controls) -->
@@ -129,5 +130,5 @@ heroProjects:
 </div>
 
 <script type="application/json" id="playerData">{{ projects.projects | playerData | safe }}</script>
-<script src="/work-script.js"></script>
-<script src="/home.js?v=1"></script>
+<script src="/work-script.js?v=2"></script>
+<script src="/home.js?v=2"></script>

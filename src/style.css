@@ -228,7 +228,7 @@ header::before {
     grid-template-columns: repeat(2, 1fr);
     column-gap: 24px;
     row-gap: 24px;
-    padding: 120px 32px 80px;
+    padding: 120px 0 80px;
     max-width: 1920px;
     margin: 0 auto;
 }
@@ -424,7 +424,7 @@ a.project-card {
 .info-content {
     max-width: 1920px;
     margin: 0 auto;
-    padding: 120px 32px 80px;
+    padding: 120px 0 80px;
 }
 
 /* Full-width image (legacy - kept for compatibility) */

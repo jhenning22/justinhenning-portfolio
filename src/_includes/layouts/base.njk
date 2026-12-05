@@ -24,11 +24,11 @@
     {% endif %}
 
     {% if isProjectPage %}
-    <link rel="stylesheet" href="../../style.css?v=21">
+    <link rel="stylesheet" href="../../style.css?v=22">
     {% elif isMainPage %}
-    <link rel="stylesheet" href="/style.css?v=21">
+    <link rel="stylesheet" href="/style.css?v=22">
     {% else %}
-    <link rel="stylesheet" href="../style.css?v=21">
+    <link rel="stylesheet" href="../style.css?v=22">
     {% endif %}
 
     {% if hasPhotographyStyles %}
@@ -65,26 +65,87 @@
             padding-top: 0 !important;
         }
 
-        /* Site title styling */
+        /* ===== Header layout: name left, ABOUT / CONTACT right ===== */
+        header.main-header {
+            justify-content: space-between !important;
+            padding-left: 28px !important;
+            padding-right: 28px !important;
+        }
+        .header-center {
+            flex: 0 1 auto !important;
+            text-align: left !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .header-right {
+            flex: 0 1 auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: flex;
+            gap: 24px;
+        }
         .header-center h1 {
             display: flex !important;
             flex-direction: column !important;
-            align-items: center !important;
-            gap: 4px !important;
+            align-items: flex-start !important;
+            gap: 3px !important;
             line-height: 1 !important;
         }
 
+        /* ===== Type system =====
+           One family (Tonka), four sizes, two tracking values:
+           18px  name (Medium Condensed)
+           12px  reading text (bio, contact details)          tracking normal, line-height 1.65
+           11px  navigation + titles (caps)                    tracking .08em, line-height 1.4
+           10px  labels / metadata (caps or small)             tracking .12em
+        */
         .header-center h1 .name {
-            font-size: 21.5px !important;
+            font-size: 18px !important;
             font-weight: 500 !important;
-            letter-spacing: 0.05em !important;
+            letter-spacing: .04em !important;
         }
-
         .header-center h1 .title {
-            font-size: 12px !important;
+            font-size: 10px !important;
             font-weight: 400 !important;
-            letter-spacing: 0.135em !important;
+            letter-spacing: .14em !important;
         }
+        .nav-link,
+        .side-nav-btn,
+        .social-btn {
+            font-size: 11px !important;
+            letter-spacing: .08em !important;
+            line-height: 1.4 !important;
+        }
+        .side-nav { gap: 26px !important; }
+        .project-title h3 {
+            font-size: 11px !important;
+            letter-spacing: .08em !important;
+            line-height: 1.4 !important;
+        }
+        .project-number,
+        .project-title p {
+            font-size: 10px !important;
+            letter-spacing: .04em !important;
+            line-height: 1.4 !important;
+        }
+        .info-label h2,
+        .contact-title {
+            font-size: 11px !important;
+            letter-spacing: .12em !important;
+            line-height: 1.4 !important;
+        }
+        .info-detail p,
+        .contact-item p,
+        .footer-credit p {
+            font-size: 12px !important;
+            letter-spacing: normal !important;
+            line-height: 1.65 !important;
+        }
+        .info-detail p { margin-bottom: 18px !important; }
+        .contact-item p { margin-bottom: 6px !important; }
+        .contact-title { margin-bottom: 10px !important; }
+        .contact-item { margin-bottom: 32px !important; }
+        .footer-credit p { font-size: 10px !important; letter-spacing: .04em !important; opacity: .7; }
 
         /* Mobile: Hide full text, show short text */
         .info-short {
@@ -110,16 +171,18 @@
                 transform: translateY(-100%);
             }
 
+            header.main-header {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
             .header-center {
                 flex: 1 !important;
-                text-align: center !important;
-                padding-left: 50px !important;
-                padding-right: 50px !important;
+                text-align: left !important;
+                padding: 0 40px 0 0 !important;
+                margin-bottom: 10px !important;
             }
-
-            .header-center h1 {
-                text-align: center !important;
-            }
+            .header-center h1 .name { font-size: 17px !important; }
+            .header-right { display: none !important; }
         }
 
         {% if workPageStyles %}
@@ -182,6 +245,7 @@
         .main-side-nav, .side-nav-right { transition: opacity .35s ease; }
         body.hero-in-view .main-side-nav,
         body.hero-in-view .side-nav-right { opacity: 0; pointer-events: none; }
+        body.info-in-view .main-side-nav { opacity: 0; pointer-events: none; }
 
         .home-hero {
             position: relative;
@@ -222,9 +286,9 @@
         }
         .hero-content {
             position: absolute;
-            left: 92px;
-            right: 92px;
-            bottom: 56px;
+            left: 28px;
+            right: 28px;
+            bottom: 40px;
             z-index: 2;
             display: flex;
             justify-content: space-between;
@@ -234,18 +298,18 @@
         .home-hero .hero-label {
             font-size: 10px !important;
             font-weight: 400 !important;
-            letter-spacing: 2px;
+            letter-spacing: .12em;
             text-transform: uppercase;
             color: #fff;
             opacity: .75;
-            margin: 0 0 12px;
+            margin: 0 0 8px;
         }
         .hero-list { display: flex; flex-direction: column; align-items: flex-start; }
         .hero-list a {
             color: #fff !important;
-            font-size: 13px !important;
-            letter-spacing: 1.5px;
-            line-height: 2.1;
+            font-size: 11px !important;
+            letter-spacing: .08em;
+            line-height: 1.9;
             text-transform: uppercase;
             text-decoration: none;
             opacity: .55;
@@ -255,17 +319,6 @@
         .hero-list a.is-active,
         .hero-list a:hover,
         .hero-list a:focus-visible { opacity: 1; }
-        .hero-credit {
-            margin: 0;
-            font-size: 10px !important;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-align: right;
-            color: #fff;
-            opacity: .85;
-            line-height: 1.6;
-            min-height: 1.6em;
-        }
         .hero-cue {
             position: absolute;
             left: 50%;
@@ -282,7 +335,7 @@
             align-items: center;
             gap: 2px;
             font-size: 10px !important;
-            letter-spacing: 2px;
+            letter-spacing: .12em;
             text-transform: uppercase;
             opacity: .8;
             transition: opacity .3s ease;
@@ -291,10 +344,24 @@
         .hero-cue svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 1.5; }
 
         @media (max-width: 768px) {
-            .hero-content { left: 20px; right: 20px; bottom: 64px; }
-            .hero-list a { font-size: 12px !important; line-height: 2.4; }
-            .hero-credit { display: none; }
+            .hero-content { left: 20px; right: 20px; bottom: 60px; }
+            .hero-list a { font-size: 11px !important; line-height: 2.3; }
             .hero-cue span { display: none; }
+        }
+
+        /* ===== About + Contact sections (homepage) ===== */
+        .home-info {
+            padding-top: 40px !important;
+        }
+        .home-section {
+            scroll-margin-top: 110px;
+            padding-top: 80px;
+            border-top: 1px solid rgba(0, 0, 0, .12);
+        }
+        .home-section + .home-section { margin-top: 20px; }
+        @media (max-width: 768px) {
+            .home-info { padding-top: 20px !important; }
+            .home-section { scroll-margin-top: 80px; padding-top: 48px; }
         }
 
         /* ===== Pop-up player ===== */

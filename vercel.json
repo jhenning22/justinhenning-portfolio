@@ -10,6 +10,16 @@
       "source": "/work.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/info",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/info.html",
+      "destination": "/#about",
+      "permanent": true
     }
   ],
   "headers": [

@@ -82,6 +82,8 @@
         const updateHeroState = () => {
             const bottom = hero.getBoundingClientRect().bottom;
             document.body.classList.toggle('hero-in-view', bottom > headerOffset);
+            const aboutEl = document.getElementById('about');
+            if (aboutEl) document.body.classList.toggle('info-in-view', aboutEl.getBoundingClientRect().top < window.innerHeight * 0.5);
             const visible = bottom > 0;
             if (visible !== heroVisible) {
                 heroVisible = visible;
@@ -118,6 +120,35 @@
         document.querySelectorAll('.mobile-menu-filters [data-filter]').forEach((btn) => {
             btn.addEventListener('click', () => grid && grid.scrollIntoView());
         });
+
+        // ABOUT / CONTACT: stay on this page and scroll to the section.
+        const closeMobileMenu = () => {
+            const menu = document.getElementById('mobileMenu');
+            const burger = document.getElementById('hamburgerBtn');
+            if (menu && menu.classList.contains('active')) {
+                menu.classList.remove('active');
+                if (burger) burger.classList.remove('active');
+                document.body.classList.remove('menu-open');
+                document.body.style.overflow = 'auto';
+            }
+        };
+        document.querySelectorAll('a[href="/#about"], a[href="/#contact"]').forEach((a) => {
+            a.addEventListener('click', (e) => {
+                const target = document.getElementById(a.getAttribute('href').slice(2));
+                if (!target) return;
+                e.preventDefault();
+                closeMobileMenu();
+                target.scrollIntoView({ behavior: 'smooth' });
+                history.replaceState(null, '', `#${target.id}`);
+            });
+        });
+        if (['about', 'contact'].includes(hash)) {
+            const target = document.getElementById(hash);
+            if (target) {
+                requestAnimationFrame(() => target.scrollIntoView());
+                window.addEventListener('load', () => target.scrollIntoView(), { once: true });
+            }
+        }
 
         heroApi.pause = () => {
             suspended = true; stop();

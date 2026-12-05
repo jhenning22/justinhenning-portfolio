@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Handle initial hash on page load
         const hash = window.location.hash.replace('#', '');
-        if (hash && hash !== 'info') {
+        if (['all', 'film', 'commercial', 'automotive'].includes(hash)) {
             applyFilter(hash);
         }
     }
