@@ -10,10 +10,10 @@ hideHamburger: false
 
 <!-- Vertical Side Navigation -->
 <nav class="side-nav main-side-nav">
-    <a href="../../work.html#all" class="side-nav-btn">ALL</a>
-    <a href="../../work.html#film" class="side-nav-btn">FILM</a>
-    <a href="../../work.html#commercial" class="side-nav-btn">COMMERCIAL</a>
-    <a href="../../work.html#automotive" class="side-nav-btn">AUTOMOTIVE</a>
+    <a href="/#all" class="side-nav-btn">ALL</a>
+    <a href="/#film" class="side-nav-btn">FILM</a>
+    <a href="/#commercial" class="side-nav-btn">COMMERCIAL</a>
+    <a href="/#automotive" class="side-nav-btn">AUTOMOTIVE</a>
 </nav>
 
 <!-- Right Side Navigation for Photography -->
@@ -228,7 +228,7 @@ hideHamburger: false
     // Update back link to preserve filter
     const backLink = document.getElementById('backLink');
     if (backLink && activeFilter && activeFilter !== 'all') {
-        backLink.href = `../work.html#${activeFilter}`;
+        backLink.href = `/#${activeFilter}`;
     }
 
     // Current project info
@@ -364,7 +364,7 @@ hideHamburger: false
         } else if (e.key === 'ArrowRight') {
             document.getElementById('nextButton').click();
         } else if (e.key === 'Escape') {
-            window.location.href = '../work.html' + (activeFilter !== 'all' ? `#${activeFilter}` : '');
+            window.location.href = '/' + (activeFilter !== 'all' ? `#${activeFilter}` : '');
         }
     });
 

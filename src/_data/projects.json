@@ -9,6 +9,7 @@
       "vimeoId": "872749030",
       "thumbnail": "/media/thumbnails/your-lucky-day-laurels.jpg",
       "preview": "/media/previews/your-lucky-day.mp4",
+      "laurels": ["/media/laurels/netflix.webp", "/media/laurels/fantasticfest.webp"],
       "active": true,
       "large": false,
       "detailsLeft": [
@@ -38,6 +39,7 @@
       "subtitle": "Feature Film",
       "category": "film",
       "thumbnail": "/media/thumbnails/handlewithcare-laurels.jpg",
+      "laurels": ["/media/laurels/nbff.webp"],
       "active": true,
       "large": false,
       "useStaticThumbnail": true,
@@ -117,6 +119,7 @@
       "vimeoId": "1252919249",
       "thumbnail": "/media/thumbnails/terri-richard-laurels.jpg",
       "preview": "/media/previews/terri-richard.mp4",
+      "laurels": ["/media/laurels/afi.webp", "/media/laurels/newnext.webp", "/media/laurels/docnyc.webp"],
       "active": true,
       "large": false,
       "detailsLeft": [
@@ -211,7 +214,7 @@
       "id": 6,
       "slug": "k-n",
       "title": "K&N",
-      "subtitle": "",
+      "subtitle": "Filtration for the Future",
       "category": "automotive",
       "vimeoId": "523316278",
       "thumbnail": "/media/thumbnails/kn.jpg",
@@ -314,6 +317,7 @@
       "vimeoId": "797538936",
       "thumbnail": "/media/thumbnails/american-outlaws-laurels.jpg",
       "preview": "/media/previews/american-outlaws.mp4",
+      "laurels": ["/media/laurels/sbiff.webp"],
       "active": true,
       "large": false,
       "detailsLeft": [

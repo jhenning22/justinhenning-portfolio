@@ -9,6 +9,32 @@ module.exports = function(eleventyConfig) {
     return src.replace(/\/([^\/]+)\.jpe?g$/i, "/thumbs/$1.webp");
   });
 
+  // Compact per-project data for the homepage pop-up player and hero credits:
+  // { slug: { vimeoId, title, subtitle, category, director, year } }
+  eleventyConfig.addFilter("playerData", function(projects) {
+    const strip = (s) => String(s || "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim();
+    const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
+    const out = {};
+    for (const p of projects) {
+      if (!p.active || !p.vimeoId) continue;
+      const details = [...(p.detailsLeft || []), ...(p.detailsRight || [])];
+      const director = details.find((d) => /direct/i.test(d[0]));
+      const yearRow = details.find((d) => /^(year|release)$/i.test(d[0]));
+      const premiere = details.find((d) => /premiere/i.test(d[0]));
+      const yearMatch = premiere && strip(premiere[1]).match(/\b(19|20)\d\d\b/);
+      out[p.slug] = {
+        vimeoId: p.vimeoId,
+        title: strip(p.title),
+        subtitle: strip(p.subtitle) || cap(p.category),
+        category: p.category,
+        director: director ? strip(director[1]) : "",
+        year: yearRow ? strip(yearRow[1]) : (yearMatch ? yearMatch[0] : ""),
+        laurels: p.laurels || []
+      };
+    }
+    return JSON.stringify(out).replace(/</g, "\\u003c");
+  });
+
   // HTML minification transform
   eleventyConfig.addTransform("htmlmin", function(content, outputPath) {
     if (outputPath && outputPath.endsWith(".html")) {
@@ -100,6 +126,9 @@ module.exports = function(eleventyConfig) {
   // Copy JavaScript
   eleventyConfig.addPassthroughCopy("src/script.js");
   eleventyConfig.addPassthroughCopy("src/work-script.js");
+  eleventyConfig.addPassthroughCopy("src/home.js");
+  eleventyConfig.addPassthroughCopy("src/media/hero");
+  eleventyConfig.addPassthroughCopy("src/media/laurels");
 
   // Copy fonts
   eleventyConfig.addPassthroughCopy("src/fonts");
