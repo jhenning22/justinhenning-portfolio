@@ -182,6 +182,20 @@
       "detailsRight": []
     },
     {
+      "id": 33,
+      "slug": "iveco",
+      "title": "IVECO",
+      "subtitle": "Movimento",
+      "category": "commercial",
+      "vimeoId": "1206575739",
+      "thumbnail": "/media/thumbnails/iveco.jpg",
+      "preview": "/media/previews/iveco.mp4",
+      "active": true,
+      "large": false,
+      "detailsLeft": [["Director", "Theo Gosselin"]],
+      "detailsRight": []
+    },
+    {
       "id": 3,
       "slug": "huawei",
       "title": "HUAWEI",
