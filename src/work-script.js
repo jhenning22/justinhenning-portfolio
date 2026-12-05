@@ -151,14 +151,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Filter functionality
-    const filterBtns = document.querySelectorAll('.main-side-nav .side-nav-btn');
+    const filterBtns = document.querySelectorAll('.main-side-nav .side-nav-btn, .home-filters .filter-btn');
     const mobileFilterBtns = document.querySelectorAll('.mobile-menu-filters .mobile-menu-btn[data-filter]');
     const projectGrid = document.querySelector('.project-grid');
 
     // Function to apply filter
     function applyFilter(filter) {
-        // Update side nav active state
-        filterBtns.forEach(b => {
+        // Update active state (filter row, side nav, mobile menu)
+        [...filterBtns, ...mobileFilterBtns].forEach(b => {
             if (b.dataset.filter === filter) {
                 b.classList.add('active');
             } else {

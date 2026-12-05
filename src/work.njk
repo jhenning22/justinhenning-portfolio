@@ -57,6 +57,14 @@ heroProjects:
         </button>
     </section>
 
+    <!-- Filters -->
+    <nav class="home-filters" id="workFilters" aria-label="Filter projects">
+        <a href="#all" class="filter-btn active" data-filter="all">All</a>
+        <a href="#film" class="filter-btn" data-filter="film">Film</a>
+        <a href="#commercial" class="filter-btn" data-filter="commercial">Commercial</a>
+        <a href="#automotive" class="filter-btn" data-filter="automotive">Automotive</a>
+    </nav>
+
     <!-- Project Grid -->
     <div class="project-grid" id="projectGrid">
         {% for project in projects.projects %}
@@ -130,5 +138,5 @@ heroProjects:
 </div>
 
 <script type="application/json" id="playerData">{{ projects.projects | playerData | safe }}</script>
-<script src="/work-script.js?v=2"></script>
-<script src="/home.js?v=2"></script>
+<script src="/work-script.js?v=4"></script>
+<script src="/home.js?v=4"></script>

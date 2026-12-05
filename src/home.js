@@ -102,7 +102,7 @@
         document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
 
         const cue = document.getElementById('heroCue');
-        const grid = document.getElementById('projectGrid');
+        const grid = document.getElementById('workFilters') || document.getElementById('projectGrid');
         if (cue && grid) cue.addEventListener('click', () => grid.scrollIntoView({ behavior: 'smooth' }));
 
         // Arriving with a filter (e.g. /#film from a project page): go straight to the grid.
@@ -118,7 +118,8 @@
         });
         // Filter clicks from the mobile menu should land on the grid too.
         document.querySelectorAll('.mobile-menu-filters [data-filter]').forEach((btn) => {
-            btn.addEventListener('click', () => grid && grid.scrollIntoView());
+            // Wait a frame so the menu has closed and the page is scrollable again.
+            btn.addEventListener('click', () => grid && setTimeout(() => grid.scrollIntoView({ behavior: 'smooth' }), 30));
         });
 
         // ABOUT / CONTACT: stay on this page and scroll to the section.

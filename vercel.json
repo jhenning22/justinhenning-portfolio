@@ -20,6 +20,16 @@
       "source": "/info.html",
       "destination": "/#about",
       "permanent": true
+    },
+    {
+      "source": "/archive",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/archive.html",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [
