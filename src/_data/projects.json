@@ -328,20 +328,20 @@
     {
       "id": 12,
       "slug": "ana-paula",
-      "title": "ANA PAULA",
-      "subtitle": "Short Film",
+      "title": "EL REGRESO DE ANA PAULA",
+      "subtitle": "Feature Film",
       "category": "film",
-      "vimeoId": "1134580566",
+      "vimeoId": "1180041581",
       "thumbnail": "/media/thumbnails/ana-paula.jpg",
       "preview": "/media/previews/ana-paula.mp4",
       "active": true,
       "large": false,
       "detailsLeft": [
-        ["Director", "Leigh Marling"],
-        ["Synopsis", "Filmed on location in Durango, Mexico with a non-professional local cast, ANA PAULA is the heartbreaking story of a young woman determined to escape her dark past and adopt her niece from a government orphanage. To meet the strict criteria for adoption, Ana is working at a local hotel, attending interviews at the orphanage, and trying to save money for an apartment. When a judge explains her case cannot proceed for lack of a 'suitable home', Ana employs desperate measures to find the necessary cash. An admiring co-worker - Fernando - sees her desperation and offers to help, but after Ana agrees she finds herself drawn into a tragic romance. Soon, Ana's past comes back to haunt her. She is pulled back into a toxic life of vice that brings her into direct conflict with Fernando, her own inner demons, and the ruthless criminals who seek to destroy any chance of Ana becoming a mother."],
-        ["Awards", "Winner of Best Foreign Short at the Burbank International Film Festival and Best Short Feature Film at the Arizona International Film Festival in 2024"]
+        ["Director", "Leigh Marling"]
       ],
-      "detailsRight": []
+      "detailsRight": [
+        ["Release", "2027"]
+      ]
     },
     {
       "id": 13,
