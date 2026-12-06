@@ -19,8 +19,8 @@
 
 body {
     font-family: 'Tonka', sans-serif;
-    background-color: #fff;
-    color: #000;
+    background-color: #000000;
+    color: #e8e8e8;
     line-height: 1.8;
     overflow-x: hidden;
     padding-left: 60px;
@@ -34,11 +34,11 @@ body:not(.at-grid):not(.at-info) header *,
 body:not(.at-grid):not(.at-info) header h1,
 body:not(.at-grid):not(.at-info) header .nav-link,
 body:not(.at-grid):not(.at-info) .side-nav-btn {
-    color: #fff;
+    color: #e8e8e8;
 }
 
 body:not(.at-grid):not(.at-info) .side-nav-btn::after {
-    background-color: #fff;
+    background-color: #e8e8e8;
 }
 
 h1, h2, h3, h4, h5, h6, p, a, button, span, div, nav, header, label, input, textarea {
@@ -48,7 +48,7 @@ h1, h2, h3, h4, h5, h6, p, a, button, span, div, nav, header, label, input, text
 }
 
 a {
-    color: #000;
+    color: #e8e8e8;
     text-decoration: none;
     transition: opacity 0.3s ease;
 }
@@ -77,7 +77,7 @@ a.project-card:hover {
 .side-nav-btn {
     background: none;
     border: none;
-    color: #fff;
+    color: #e8e8e8;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     transition: opacity 0.3s ease;
@@ -101,7 +101,7 @@ a.project-card:hover {
     transform: translateY(-50%);
     width: 1px;
     height: 0;
-    background-color: #fff;
+    background-color: #e8e8e8;
     transition: height 0.3s ease;
 }
 
@@ -285,14 +285,14 @@ a.project-card {
     font-weight: 400;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #000;
+    color: #e8e8e8;
     display: inline;
 }
 
 .caption-subtitle {
     font-weight: 400;
     letter-spacing: 1px;
-    color: #000;
+    color: #e8e8e8;
     display: inline;
 }
 
@@ -369,7 +369,7 @@ a.project-card {
     left: 0;
     right: 0;
     z-index: 3;
-    color: #000;
+    color: #e8e8e8;
     display: flex;
     align-items: baseline;
     gap: 8px;
@@ -409,7 +409,7 @@ a.project-card {
 /* Information Page */
 .info-page {
     display: none;
-    background-color: #fff;
+    background-color: #000000;
     min-height: 100vh;
 }
 
@@ -481,12 +481,12 @@ a.project-card {
 
 .info-detail a {
     text-decoration: underline;
-    text-decoration-color: rgba(0, 0, 0, 0.3);
+    text-decoration-color: rgba(255, 255, 255, 0.3);
     text-underline-offset: 2px;
 }
 
 .info-detail a:hover {
-    text-decoration-color: rgba(0, 0, 0, 0.8);
+    text-decoration-color: rgba(255, 255, 255, 0.8);
 }
 
 /* Contact columns */
@@ -535,7 +535,7 @@ a.project-card {
 
 .footer-credit p {
     line-height: 1.8;
-    color: #000;
+    color: #e8e8e8;
 }
 
 .footer-links {
@@ -548,7 +548,7 @@ a.project-card {
 .social-btn {
     background: none;
     border: none;
-    color: #000;
+    color: #e8e8e8;
     text-decoration: none;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -572,7 +572,7 @@ a.project-card {
     height: 100%;
     max-height: 100vh;
     max-height: 100dvh;
-    background-color: #fff;
+    background-color: #000000;
     z-index: 300;
     display: flex;
     flex-direction: column;
@@ -588,7 +588,7 @@ a.project-card {
 .close-btn {
     background: none;
     border: none;
-    color: #000;
+    color: #e8e8e8;
     letter-spacing: 1.5px;
     transition: opacity 0.3s ease;
     text-transform: uppercase;
@@ -647,7 +647,7 @@ a.project-card {
     pointer-events: auto;
     background: none;
     border: none;
-    color: #000;
+    color: #e8e8e8;
     letter-spacing: 1.5px;
     transition: opacity 0.3s ease;
     text-transform: uppercase;
@@ -677,7 +677,7 @@ a.project-card {
 .modal-info h2 {
     font-weight: 400;
     letter-spacing: 2px;
-    color: #000;
+    color: #e8e8e8;
     text-align: left;
 }
 
@@ -685,7 +685,7 @@ a.project-card {
     opacity: 0.6;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: #000;
+    color: #e8e8e8;
     text-align: right;
 }
 
@@ -714,12 +714,12 @@ a.project-card {
     letter-spacing: 1.5px;
     text-transform: uppercase;
     margin-bottom: 12px;
-    color: #000;
+    color: #e8e8e8;
 }
 
 .detail-item p {
     line-height: 1.8;
-    color: #000;
+    color: #e8e8e8;
     max-width: 75ch;
 }
 
@@ -954,12 +954,12 @@ body.at-hero header .nav-link,
 body.at-hero .side-nav-btn,
 body.at-hero .side-nav .side-nav-btn,
 body.at-hero .side-nav-right .side-nav-btn {
-    color: #fff !important;
+    color: #e8e8e8 !important;
     mix-blend-mode: normal !important;
 }
 
 body.at-hero .side-nav-btn::after {
-    background-color: #fff !important;
+    background-color: #e8e8e8 !important;
 }
 
 /* Hide filter button underlines when at hero */
@@ -976,7 +976,7 @@ body.at-info .main-side-nav .side-nav-btn:hover::after {
 
 /* Info page header styles */
 body.at-info header {
-    background-color: #fff !important;
+    background-color: #000 !important;
 }
 
 body.at-info header,
@@ -984,15 +984,15 @@ body.at-info header *,
 body.at-info header h1,
 body.at-info header .nav-link,
 body.at-info .side-nav-btn {
-    color: #000 !important;
+    color: #e8e8e8 !important;
 }
 
 body.at-info .side-nav-btn::after {
-    background-color: #000 !important;
+    background-color: #e8e8e8 !important;
 }
 
 body.at-grid header {
-    background-color: #fff !important;
+    background-color: #000 !important;
 }
 
 body.at-grid header,
@@ -1002,11 +1002,11 @@ body.at-grid header .nav-link,
 body.at-grid .side-nav-btn,
 body.at-grid .side-nav .side-nav-btn,
 body.at-grid .side-nav-right .side-nav-btn {
-    color: #000 !important;
+    color: #e8e8e8 !important;
 }
 
 body.at-grid .side-nav-btn::after {
-    background-color: #000 !important;
+    background-color: #e8e8e8 !important;
 }
 
 /* Show filter button underlines when at grid */
@@ -1072,7 +1072,7 @@ header .nav-link,
     display: block;
     width: 100%;
     height: 1px;
-    background-color: #000;
+    background-color: #e8e8e8;
     transition: all 0.3s ease;
 }
 
@@ -1099,7 +1099,7 @@ header .nav-link,
     height: 100%;
     max-height: 100vh;
     max-height: 100dvh;
-    background-color: #fff;
+    background-color: #000000;
     z-index: 9999;
     opacity: 0;
     pointer-events: none;
@@ -1139,7 +1139,7 @@ header .nav-link,
 .mobile-menu-btn {
     background: none;
     border: none;
-    color: #000;
+    color: #e8e8e8;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     transition: opacity 0.3s ease;
@@ -1199,26 +1199,26 @@ header .nav-link,
 
     /* Hero header state */
     body.at-hero .hamburger-btn span {
-        background-color: #fff;
+        background-color: #e8e8e8;
     }
 
     body.at-grid .hamburger-btn span {
-        background-color: #000;
+        background-color: #e8e8e8;
     }
 
     body.at-info .hamburger-btn span {
-        background-color: #000;
+        background-color: #e8e8e8;
     }
 
     /* When menu is open, keep hamburger and title black */
     body.menu-open .hamburger-btn span {
-        background-color: #000 !important;
+        background-color: #e8e8e8 !important;
     }
 
     body.menu-open header,
     body.menu-open header *,
     body.menu-open header h1 {
-        color: #000 !important;
+        color: #e8e8e8 !important;
     }
 
     /* Prevent scrolling when menu or modal is open */
