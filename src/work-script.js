@@ -166,8 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Touch devices have no hover: play the preview of the card nearest the
     // middle of the screen (one at a time), stop it when it scrolls away.
     const noHover = window.matchMedia('(hover: none)').matches;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (noHover && !reduceMotion && 'IntersectionObserver' in window) {
+    if (noHover && 'IntersectionObserver' in window) {
         const visible = new Set();
         let current = null;
         let ticking = false;

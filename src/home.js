@@ -2,7 +2,7 @@
 (() => {
     const dataEl = document.getElementById('playerData');
     const DATA = dataEl ? JSON.parse(dataEl.textContent) : {};
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Clips are short, silent loops, so they play even with the OS 'Reduce Motion' setting on.
 
     const creditFor = (slug) => {
         const d = DATA[slug];
@@ -27,7 +27,7 @@
 
         const playLayer = (layer) => {
             const v = layer.querySelector('video');
-            if (!v || reduceMotion) return;
+            if (!v) return;
             if (!v.getAttribute('src')) {
                 v.src = v.dataset.src;
                 v.addEventListener('playing', () => layer.classList.add('video-ready'), { once: true });
@@ -66,7 +66,7 @@
         const stop = () => { clearInterval(timer); timer = null; };
         const start = () => {
             stop();
-            if (reduceMotion || hovering || !heroVisible || suspended || document.hidden) return;
+            if (hovering || !heroVisible || suspended || document.hidden) return;
             timer = setInterval(() => setActive((idx + 1) % layers.length), ADVANCE_MS);
         };
 
