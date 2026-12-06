@@ -275,7 +275,7 @@
 
         nameEl.textContent = d.title;
         subEl.textContent = d.subtitle ? `/ ${d.subtitle}` : '';
-        metaEl.textContent = [d.director, d.year].filter(Boolean).join(' / ');
+        metaEl.textContent = [d.director, d.year, d.format].filter(Boolean).join(' / ');
         laurelsEl.replaceChildren(...(d.laurels || []).map((src) => {
             const img = document.createElement('img');
             img.src = src;

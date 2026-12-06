@@ -537,6 +537,15 @@
         .contact-grid .contact-item p { margin-bottom: 10px; }
         .contact-grid a { text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 2px; color: inherit; }
         .contact-grid a:hover { text-decoration-color: rgba(255,255,255,.8); }
+        .ig-link { display: inline-flex; color: inherit; text-decoration: none !important; opacity: .75; transition: opacity .2s ease; }
+        .ig-link:hover { opacity: 1; }
+        .icon-instagram { display: block; width: 18px; height: 18px; }
+        .contact-grid p:has(> .ig-link) { margin-top: 14px; }
+        .contact-grid .ig-link { align-items: center; gap: 8px; opacity: 1; }
+        .contact-grid .ig-link .icon-instagram { opacity: .75; transition: opacity .2s ease; }
+        .contact-grid .ig-handle { text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 2px; transition: text-decoration-color .2s ease; }
+        .contact-grid .ig-link:hover .icon-instagram { opacity: 1; }
+        .contact-grid .ig-link:hover .ig-handle { text-decoration-color: rgba(255,255,255,.8); }
         .home-info .info-footer {
             display: flex;
             justify-content: space-between;

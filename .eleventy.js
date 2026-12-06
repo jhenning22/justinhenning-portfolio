@@ -32,6 +32,7 @@ module.exports = function(eleventyConfig) {
         category: p.category,
         director: director ? strip(director[1]) : "",
         year: yearRow ? strip(yearRow[1]) : (yearMatch ? yearMatch[0] : ""),
+        format: p.format || "",
         laurels: p.laurels || []
       };
     }
