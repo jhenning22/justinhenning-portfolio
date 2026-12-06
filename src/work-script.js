@@ -108,6 +108,29 @@ const videoObserver = new IntersectionObserver((entries) => {
     rootMargin: '200px' // Load videos 200px before they enter viewport
 });
 
+// Start / stop a card's preview clip (shared by hover and touch autoplay)
+function playCard(card) {
+    const video = card.querySelector('.project-video');
+    if (!video) return;
+    const source = video.querySelector('source');
+    if (source && !source.getAttribute('src') && source.dataset.src) {
+        source.src = source.dataset.src;
+        video.load();
+    }
+    video.muted = true;
+    video.play().then(() => {
+        video.classList.add('loaded');
+    }).catch(() => {});
+}
+
+function stopCard(card) {
+    const video = card.querySelector('.project-video');
+    if (!video) return;
+    video.pause();
+    try { video.currentTime = 0; } catch (e) {}
+    video.classList.remove('loaded');
+}
+
 // Hover Video Preview
 document.addEventListener('DOMContentLoaded', () => {
     const projectCards = document.querySelectorAll('.project-card');
@@ -129,26 +152,63 @@ document.addEventListener('DOMContentLoaded', () => {
             // Observe video for lazy loading
             videoObserver.observe(video);
 
-            // Play video on hover - load if not already loaded
-            card.addEventListener('mouseenter', () => {
-                const source = video.querySelector('source');
-                if (source && !video.src && source.dataset.src) {
-                    source.src = source.dataset.src;
-                    video.load();
-                }
-                video.play().then(() => {
-                    video.classList.add('loaded');
-                }).catch(err => console.log('Video play prevented:', err));
-            });
-
-            // Pause and reset video when not hovering
-            card.addEventListener('mouseleave', () => {
-                video.pause();
-                video.currentTime = 0;
-                video.classList.remove('loaded');
-            });
+            // Play video on hover, pause and reset when the pointer leaves
+            card.addEventListener('mouseenter', () => playCard(card));
+            card.addEventListener('mouseleave', () => stopCard(card));
         }
     });
+
+    // Touch devices have no hover: play the preview of the card nearest the
+    // middle of the screen (one at a time), stop it when it scrolls away.
+    const noHover = window.matchMedia('(hover: none)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (noHover && !reduceMotion && 'IntersectionObserver' in window) {
+        const visible = new Set();
+        let current = null;
+        let ticking = false;
+
+        const pick = () => {
+            ticking = false;
+            let best = null;
+            if (!document.documentElement.classList.contains('player-open') && !document.hidden) {
+                const mid = window.innerHeight / 2;
+                let bestDist = Infinity;
+                visible.forEach((card) => {
+                    if (card.style.display === 'none') return;
+                    const r = card.getBoundingClientRect();
+                    const dist = Math.abs(r.top + r.height / 2 - mid);
+                    if (dist < bestDist) { bestDist = dist; best = card; }
+                });
+            }
+            if (best === current) return;
+            if (current) stopCard(current);
+            current = best;
+            if (current) playCard(current);
+        };
+        const schedule = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(pick);
+        };
+
+        const touchObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.intersectionRatio >= 0.6) visible.add(entry.target);
+                else visible.delete(entry.target);
+            });
+            schedule();
+        }, { threshold: [0, 0.6] });
+
+        projectCards.forEach((card) => {
+            if (card.querySelector('.project-video')) touchObserver.observe(card);
+        });
+        window.addEventListener('scroll', schedule, { passive: true });
+        document.addEventListener('visibilitychange', () => pick());
+        // Re-check when the pop-up player opens or closes
+        new MutationObserver(() => pick()).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        // Re-check after a filter changes which cards are shown
+        window.addEventListener('hashchange', () => setTimeout(pick, 50));
+    }
 
     // Filter functionality
     const filterBtns = document.querySelectorAll('.main-side-nav .side-nav-btn, .home-filters .filter-btn');
