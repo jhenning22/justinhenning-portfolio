@@ -1,8 +1,18 @@
+---js
+{
+  // Each film's own address (/work/<slug>/) shows the homepage — or the archive, for
+  // archived films — with that film's pop-up open. Title and description come from projectSeo.
+  pagination: { data: "projects.projects", size: 1, alias: "project" },
+  permalink: "/work/{{ project.slug }}/",
+  layout: "layouts/base.njk",
+  isMainPage: true,
+  workPageStyles: true,
+  eleventyComputed: {
+    openFilm: (data) => data.project.slug,
+    isArchive: (data) => !!(data.project.archive && !data.project.active),
+    hasHero: (data) => !(data.project.archive && !data.project.active),
+    hasSideNav: (data) => !(data.project.archive && !data.project.active)
+  }
+}
 ---
-pagination:
-  data: projects.projects
-  size: 1
-  alias: project
-permalink: "/work/{{ project.slug }}/"
-layout: layouts/project.njk
----
+{% if isArchive %}{% include "components/archive-content.njk" %}{% else %}{% include "components/home-content.njk" %}{% endif %}

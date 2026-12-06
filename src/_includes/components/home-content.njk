@@ -1,0 +1,96 @@
+{#- Homepage body. Also used by /work/<slug>/ pages, which open that film in the pop-up. -#}
+<!-- Main Content -->
+<main id="mainContent"{% if openFilm %} data-open-film="{{ openFilm }}" data-close-url="/" data-close-title="{{ site.defaultTitle }}"{% endif %}>
+
+    <!-- Full-frame Selected Works hero -->
+    <section class="home-hero" id="homeHero" aria-label="Selected works">
+        {% set heroIndex = 0 %}
+        {% for slug in home.heroProjects %}
+        {% for project in projects.projects %}
+        {% if project.slug == slug %}
+        <div class="hero-layer{% if heroIndex == 0 %} is-active{% endif %}">
+            <img {% if heroIndex == 0 %}src="/media/hero/{{ slug }}.webp" fetchpriority="high"{% else %}data-src="/media/hero/{{ slug }}.webp"{% endif %} alt="" decoding="async">
+            <video muted loop playsinline preload="none" data-src="{{ project.preview }}?v=3"></video>
+        </div>
+        {% set heroIndex = heroIndex + 1 %}
+        {% endif %}
+        {% endfor %}
+        {% endfor %}
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <div class="hero-works">
+                <h2 class="hero-label">Selected Works</h2>
+                <nav class="hero-list">
+                    {% set heroIndex = 0 %}
+                    {% for slug in home.heroProjects %}
+                    {% for project in projects.projects %}
+                    {% if project.slug == slug %}
+                    <a href="/work/{{ slug }}/" data-slug="{{ slug }}"{% if heroIndex == 0 %} class="is-active"{% endif %}>{{ project.title | safe }} <span class="sub">/ {{ project.subtitle or (project.category | capitalize) }}</span></a>
+                    {% set heroIndex = heroIndex + 1 %}
+                    {% endif %}
+                    {% endfor %}
+                    {% endfor %}
+                </nav>
+            </div>
+        </div>
+
+        <button class="hero-cue" type="button" id="heroCue">
+            <span>Select Projects</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+    </section>
+
+    <!-- Filters -->
+    <nav class="home-filters" id="workFilters" aria-label="Filter projects">
+        <a href="#all" class="filter-btn active" data-filter="all">All</a>
+        <a href="#film" class="filter-btn" data-filter="film">Film</a>
+        <a href="#commercial" class="filter-btn" data-filter="commercial">Commercial</a>
+        <a href="#automotive" class="filter-btn" data-filter="automotive">Automotive</a>
+    </nav>
+
+    <!-- Project Grid -->
+    <div class="project-grid" id="projectGrid">
+        {% for project in projects.projects %}
+        {% if project.active %}
+        <!-- {{ project.title }} -->
+        <a href="/work/{{ project.slug }}/" class="project-card{% if project.large %} large{% endif %}" data-category="{{ project.category | lower }}" data-project="{{ loop.index0 }}"{% if project.galleryImages %} data-gallery="true"{% endif %}>
+            <div class="media-container">
+                <!-- Lazy-loaded thumbnail with WebP and JPG fallback -->
+                <picture class="project-image">
+                    <source data-srcset="{{ project.thumbnail | replace('.jpg', '.webp') }}" type="image/webp">
+                    <img data-src="{{ project.thumbnail }}" alt="{{ project.title | striptags }}{% if project.subtitle %} {{ project.subtitle }}{% endif %} — cinematography by Justin Henning" loading="lazy" class="thumbnail-img">
+                </picture>
+                {% if project.useStaticThumbnail %}
+                <!-- Static thumbnail only, no hover effect -->
+                {% elif project.galleryImages %}
+                <!-- Gallery cycling preview -->
+                <div class="gallery-cycle" data-images='{{ project.galleryImages | dump | safe }}'></div>
+                {% elif project.preview %}
+                <!-- Video preview -->
+                <video class="project-video" muted loop playsinline preload="none">
+                    <source data-src="{{ project.preview }}?v=3" type="video/mp4">
+                </video>
+                {% endif %}
+            </div>
+            <div class="project-info">
+                <div class="project-number"></div>
+                <div class="project-title">
+                    <h3>{{ project.title | safe }}</h3>
+                </div>
+            </div>
+        </a>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    {% include "components/about-contact.njk" %}
+
+</main>
+
+{% include "components/player-modal.njk" %}
+
+<script type="application/json" id="playerData">{{ projects.projects | playerData | safe }}</script>
+<script src="/work-script.js?v=7"></script>
+<script src="/gallery-viewer.js?v=2"></script>
+<script src="/home.js?v=12"></script>

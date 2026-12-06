@@ -4,14 +4,66 @@ const htmlmin = require("html-minifier-terser");
 
 module.exports = function(eleventyConfig) {
 
-  // Small WebP thumb for a gallery image: /media/gallery/<slug>/<file>.jpg -> /media/gallery/<slug>/thumbs/<file>.webp
-  eleventyConfig.addFilter("galleryThumb", function(src) {
-    return src.replace(/\/([^\/]+)\.jpe?g$/i, "/thumbs/$1.webp");
-  });
-
   // Compact per-project data for the homepage pop-up player and hero credits:
   // { slug: { vimeoId | gallery, title, subtitle, category, director, year, laurels } }
   // Projects with no film yet (e.g. Handle With Care) open their stills as a gallery instead.
+  // SEO for /work/<slug>/ pages: unique title, description and preview image per film
+  eleventyConfig.addFilter("projectSeo", function(p) {
+    const strip = (v) => String(v || "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+    const proper = (v) => strip(v).toLowerCase().replace(/(^|[\s\-\/&])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+    const rows = [...(p.detailsLeft || []), ...(p.detailsRight || [])];
+    const row = (re) => { const r = rows.find((d) => re.test(d[0])); return r ? strip(r[1]) : ""; };
+    // Brands whose capitals matter (titles are stored in caps)
+    const NAMES = { "Usps": "USPS", "Pei": "PEI", "Awolnation": "AWOLNATION", "Honeybaked Ham": "HoneyBaked Ham",
+      "Royal Bank Of Canada": "Royal Bank of Canada", "El Regreso De Ana Paula": "El Regreso de Ana Paula" };
+    const name = NAMES[proper(p.title)] || proper(p.title);
+    const sub = strip(p.subtitle);
+    const director = row(/direct/i);
+    const synopsis = row(/synopsis/i);
+    const kind = { film: "film", commercial: "commercial", automotive: "commercial", music: "music video" }[p.category] || "film";
+    const title = `${name}${sub ? " — " + sub : ""} | Justin Henning, Director of Photography`;
+    let description = `Cinematography by Justin Henning, New York director of photography, for the ${name}${sub ? " " + sub : ""} ${kind}${director ? ", directed by " + director : ""}.`;
+    if (synopsis) {
+      const lead = `${name}${director ? ", directed by " + director : ""}, shot by New York DP Justin Henning. `;
+      const room = 158 - lead.length;
+      description = lead + (synopsis.length > room ? synopsis.slice(0, room).replace(/\s+\S*$/, "") + "…" : synopsis);
+    }
+    const thumb = p.thumbnail && /\.(jpe?g|png)$/i.test(p.thumbnail) ? p.thumbnail : null;
+    return { title, description, image: thumb };
+  });
+
+  // Homepage structured data: who Justin is, for search engines
+  eleventyConfig.addFilter("personSchema", function(site) {
+    const data = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": site.url + "/#person",
+          name: site.name,
+          jobTitle: "Director of Photography",
+          description: site.description,
+          url: site.url + "/",
+          image: site.url + site.ogImage,
+          email: "mailto:" + site.social.email,
+          address: { "@type": "PostalAddress", addressLocality: site.location.locality, addressRegion: site.location.region, addressCountry: site.location.country },
+          workLocation: { "@type": "Place", name: "New York City" },
+          knowsAbout: ["Cinematography", "Director of Photography", "Feature films", "Documentary", "Commercials", "Music videos"],
+          memberOf: { "@type": "Organization", name: "International Cinematographers Guild, IATSE Local 600" },
+          sameAs: [site.social.instagram]
+        },
+        {
+          "@type": "WebSite",
+          "@id": site.url + "/#website",
+          url: site.url + "/",
+          name: "Justin Henning — Director of Photography",
+          publisher: { "@id": site.url + "/#person" }
+        }
+      ]
+    };
+    return JSON.stringify(data).replace(/</g, "\\u003c");
+  });
+
   // Archive page: retired films, in their own order
   eleventyConfig.addFilter("archiveProjects", (projects) =>
     projects.filter((p) => p.archive).sort((a, b) => (a.archiveOrder || 0) - (b.archiveOrder || 0)));
@@ -148,13 +200,13 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/media/gallery");
   eleventyConfig.addPassthroughCopy("src/media/thumbnails");
   eleventyConfig.addPassthroughCopy("src/media/info-bts.webp");
+  eleventyConfig.addPassthroughCopy("src/media/og-image.jpg");
 
   // Copy stylesheets
   eleventyConfig.addPassthroughCopy("src/style.css");
   eleventyConfig.addPassthroughCopy("src/photography-style.css");
 
   // Copy JavaScript
-  eleventyConfig.addPassthroughCopy("src/script.js");
   eleventyConfig.addPassthroughCopy("src/work-script.js");
   eleventyConfig.addPassthroughCopy("src/home.js");
   eleventyConfig.addPassthroughCopy("src/gallery-viewer.js");
@@ -166,7 +218,6 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/fonts");
 
   // Copy other assets
-  eleventyConfig.addPassthroughCopy("src/create_previews.sh");
   eleventyConfig.addPassthroughCopy("src/robots.txt");
   eleventyConfig.addPassthroughCopy("src/favicon.svg");
 

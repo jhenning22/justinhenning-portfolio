@@ -1,0 +1,35 @@
+{#- One place for titles, descriptions, social previews and structured data.
+    Pages set `title`, `description` and optionally `ogImage` in front matter;
+    project pages (/work/<slug>/) build theirs from projects.json. -#}
+{%- if project and project.slug -%}
+{%- set seo = project | projectSeo -%}
+{%- set seoTitle = seo.title -%}
+{%- set seoDesc = seo.description -%}
+{%- set seoImage = seo.image or site.ogImage -%}
+{%- else -%}
+{%- set seoTitle = title or site.defaultTitle -%}
+{%- set seoDesc = description or site.description -%}
+{%- set seoImage = ogImage or site.ogImage -%}
+{%- endif -%}
+{%- set seoUrl = site.url + (page.url | replace("index.html", "")) -%}
+    <title>{{ seoTitle }}</title>
+    <meta name="description" content="{{ seoDesc }}">
+    {%- if noindex %}
+    <meta name="robots" content="noindex">
+    {%- else %}
+    <link rel="canonical" href="{{ seoUrl }}">
+    {%- endif %}
+    <meta property="og:site_name" content="Justin Henning">
+    <meta property="og:type" content="{{ 'video.other' if project and project.slug else 'website' }}">
+    <meta property="og:title" content="{{ seoTitle }}">
+    <meta property="og:description" content="{{ seoDesc }}">
+    <meta property="og:url" content="{{ seoUrl }}">
+    <meta property="og:image" content="{{ site.url + seoImage }}">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ seoTitle }}">
+    <meta name="twitter:description" content="{{ seoDesc }}">
+    <meta name="twitter:image" content="{{ site.url + seoImage }}">
+    {%- if page.url == "/" %}
+    <script type="application/ld+json">{{ site | personSchema | safe }}</script>
+    {%- endif %}

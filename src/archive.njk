@@ -1,64 +1,10 @@
 ---
 layout: layouts/base.njk
-title: Archive — Justin Henning
-description: Earlier commercial and music video work by cinematographer Justin Henning.
+title: Archive — Justin Henning, New York Director of Photography
+description: Earlier commercials and music videos shot by Justin Henning, New York based director of photography and cinematographer.
 permalink: /archive/
 isMainPage: true
 workPageStyles: true
 isArchive: true
 ---
-
-{% set archive = projects.projects | archiveProjects %}
-{% set labels = { commercial: "Commercial", automotive: "Automotive", music: "Music Video", film: "Film" } %}
-
-<main id="mainContent" class="archive-page">
-
-    <h1 class="visually-hidden">Archive</h1>
-
-    <nav class="home-filters archive-filters" aria-label="Filter archive">
-        <a href="#all" class="filter-btn active" data-filter="all">All</a>
-        <a href="#commercial" class="filter-btn" data-filter="commercial">Commercial</a>
-        <a href="#automotive" class="filter-btn" data-filter="automotive">Automotive</a>
-        <a href="#music" class="filter-btn" data-filter="music">Music Video</a>
-    </nav>
-
-    <!-- Index: each row opens the same pop-up player as the homepage -->
-    <div class="archive-list" role="list">
-        {% for project in archive %}
-        {% set director = "" %}
-        {% for row in project.detailsLeft %}{% if "direct" in (row[0] | lower) %}{% set director = row[1] %}{% endif %}{% endfor %}
-        <a href="/work/{{ project.slug }}/" class="archive-row" role="listitem" data-category="{{ project.category }}">
-            <span class="col-client">{{ project.title | safe }}</span>
-            <span class="col-title">{{ project.subtitle or "—" }}</span>
-            <span class="col-director">{{ director or "—" }}</span>
-            <span class="col-category">{{ labels[project.category] }}</span>
-        </a>
-        {% endfor %}
-    </div>
-
-</main>
-
-{% include "components/player-modal.njk" %}
-
-<script type="application/json" id="playerData">{{ projects.projects | playerData | safe }}</script>
-<script>
-// Archive filters: show only rows in the chosen category, and keep it in the URL
-(() => {
-    const btns = [...document.querySelectorAll('.archive-filters .filter-btn')];
-    const rows = [...document.querySelectorAll('.archive-row')];
-    const apply = (f) => {
-        if (!btns.some((b) => b.dataset.filter === f)) f = 'all';
-        btns.forEach((b) => b.classList.toggle('active', b.dataset.filter === f));
-        rows.forEach((r) => { r.hidden = f !== 'all' && r.dataset.category !== f; });
-    };
-    btns.forEach((b) => b.addEventListener('click', (e) => {
-        e.preventDefault();
-        apply(b.dataset.filter);
-        history.replaceState(history.state, '', '#' + b.dataset.filter);
-    }));
-    apply(location.hash.slice(1) || 'all');
-})();
-</script>
-<script src="/work-script.js?v=7"></script>
-<script src="/gallery-viewer.js?v=2"></script>
-<script src="/home.js?v=11"></script>
+{% include "components/archive-content.njk" %}

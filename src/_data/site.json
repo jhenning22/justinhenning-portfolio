@@ -1,10 +1,17 @@
 {
   "name": "Justin Henning",
-  "title": "Cinematographer",
-  "url": "https://justinhenning.com",
-  "description": "Los Angeles based Cinematographer specializing in feature films and commercial projects",
+  "title": "Director of Photography",
+  "url": "https://www.justinhenning.com",
+  "defaultTitle": "Justin Henning — Director of Photography | New York Cinematographer",
+  "description": "Justin Henning is a New York based director of photography (DP) and ICG Local 600 cinematographer for feature films, documentaries, commercials and music videos.",
+  "ogImage": "/media/og-image.jpg",
+  "location": {
+    "locality": "Brooklyn",
+    "region": "NY",
+    "country": "US"
+  },
   "social": {
-    "instagram": "https://instagram.com/justinthenning",
+    "instagram": "https://www.instagram.com/justinthenning/",
     "email": "henning.justin@gmail.com"
   }
 }

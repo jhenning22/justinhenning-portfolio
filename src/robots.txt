@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://justinhenning.com/sitemap.xml
+Sitemap: https://www.justinhenning.com/sitemap.xml

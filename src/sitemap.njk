@@ -5,23 +5,24 @@ eleventyExcludeFromCollections: true
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://justinhenning.com/</loc>
+    <loc>{{ site.url }}/</loc>
+    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://justinhenning.com/archive/</loc>
+    <loc>{{ site.url }}/archive/</loc>
   </url>
   <url>
-    <loc>https://justinhenning.com/photography/</loc>
+    <loc>{{ site.url }}/photography/</loc>
   </url>
   {%- for c in photoCollections.collections %}
   <url>
-    <loc>https://justinhenning.com/photography/{{ c.slug }}/</loc>
+    <loc>{{ site.url }}/photography/{{ c.slug }}/</loc>
   </url>
   {%- endfor %}
   {%- for project in projects.projects %}
-  {%- if project.active %}
+  {%- if project.active or project.archive %}
   <url>
-    <loc>https://justinhenning.com/work/{{ project.slug }}/</loc>
+    <loc>{{ site.url }}/work/{{ project.slug }}/</loc>
   </url>
   {%- endif %}
   {%- endfor %}

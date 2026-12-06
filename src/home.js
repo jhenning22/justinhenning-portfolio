@@ -208,7 +208,9 @@
     let lastFocus = null;
     let idleTimer = null;
     let session = 0;
-    const baseTitle = document.title;
+    let baseTitle = document.title;
+    // Arrived straight on a film's address: where closing the pop-up leaves you
+    let landing = null;
 
     const loadSDK = () => {
         if (window.Vimeo && window.Vimeo.Player) return Promise.resolve(window.Vimeo);
@@ -372,6 +374,14 @@
     const close = () => {
         if (!isOpen()) return;
         teardown();
+        if (landing) {
+            // Opened from a direct link: stay on this page, just drop the film from the address
+            history.replaceState(null, '', landing.url);
+            document.title = baseTitle = landing.title;
+            landing = null;
+            historyPushed = false;
+            return;
+        }
         if (historyPushed) { historyPushed = false; history.back(); }
     };
 
@@ -379,6 +389,14 @@
         if (isOpen()) { historyPushed = false; teardown(); return; }
         if (e.state && e.state.player) open(e.state.player, { push: false });
     });
+
+    // A film's own address (/work/<slug>/) opens on the homepage or archive with that film's pop-up up.
+    const mainEl = document.getElementById('mainContent');
+    const openFilm = mainEl && mainEl.dataset.openFilm;
+    if (openFilm && DATA[openFilm]) {
+        landing = { url: mainEl.dataset.closeUrl || '/', title: mainEl.dataset.closeTitle || baseTitle };
+        open(openFilm, { push: false });
+    }
 
     // Intercept clicks on hero titles and grid cards (plain left-clicks only).
     document.addEventListener('click', (e) => {
