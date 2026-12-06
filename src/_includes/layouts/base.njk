@@ -97,7 +97,9 @@
            18px  name (Medium Condensed)
            12px  reading text (bio, contact details)          tracking normal, line-height 1.65
            11px  navigation + titles (caps)                    tracking .08em, line-height 1.4
-           10px  labels / metadata (caps or small)             tracking .12em
+           10px  labels / metadata (caps)                      tracking .12em
+           Weight: Medium (condensed) for the name only; Regular elsewhere.
+           Opacity: 1 (primary), .6 (secondary), .4 (inactive).
         */
         .header-center h1 .name {
             font-size: 18px !important;
@@ -107,7 +109,7 @@
         .header-center h1 .title {
             font-size: 10px !important;
             font-weight: 400 !important;
-            letter-spacing: .14em !important;
+            letter-spacing: .12em !important;
         }
         .nav-link,
         .side-nav-btn,
@@ -122,11 +124,17 @@
             letter-spacing: .08em !important;
             line-height: 1.4 !important;
         }
-        .project-number,
-        .project-title p {
+        .project-number {
             font-size: 10px !important;
             letter-spacing: .04em !important;
             line-height: 1.4 !important;
+        }
+        .project-title p {
+            font-size: 10px !important;
+            letter-spacing: .12em !important;
+            line-height: 1.4 !important;
+            text-transform: uppercase;
+            opacity: .6 !important;
         }
         /* Grid captions: number + title sit together on the left */
         .project-info { gap: 10px !important; }
@@ -194,7 +202,7 @@
             }
             .mobile-menu-btn:hover { opacity: 1 !important; }
             .mobile-menu-btn:active { opacity: .5 !important; }
-            .mobile-menu-filters:has(.active) .mobile-menu-btn:not(.active) { opacity: .45; }
+            .mobile-menu-filters:has(.active) .mobile-menu-btn:not(.active) { opacity: .4; }
             .mobile-menu-filters .mobile-menu-btn.active {
                 opacity: 1;
                 text-decoration: underline;
@@ -235,9 +243,9 @@
         }
         .info-detail p { margin-bottom: 18px !important; }
         .contact-item p { margin-bottom: 6px !important; }
-        .contact-title { margin-bottom: 10px !important; }
+        .contact-item p.contact-title { margin-bottom: 10px !important; letter-spacing: .08em !important; }
         .contact-item { margin-bottom: 32px !important; }
-        .footer-credit p { font-size: 10px !important; letter-spacing: .04em !important; opacity: .7; }
+        .footer-credit p { font-size: 10px !important; letter-spacing: .04em !important; opacity: .6; }
 
         /* Mobile: Hide full text, show short text */
         .info-short {
@@ -396,7 +404,7 @@
             letter-spacing: .12em;
             text-transform: uppercase;
             color: #fff;
-            opacity: .75;
+            opacity: .6;
             margin: 0 0 8px;
         }
         .hero-list { display: flex; flex-direction: column; align-items: flex-start; }
@@ -407,10 +415,10 @@
             line-height: 1.9;
             text-transform: uppercase;
             text-decoration: none;
-            opacity: .55;
+            opacity: .6;
             transition: opacity .3s ease;
         }
-        .hero-list a .sub { opacity: .75; font-size: inherit !important; }
+        .hero-list a .sub { opacity: .6; font-size: inherit !important; }
         .hero-list a.is-active,
         .hero-list a:hover,
         .hero-list a:focus-visible { opacity: 1; }
@@ -432,9 +440,10 @@
             font-size: 10px !important;
             letter-spacing: .12em;
             text-transform: uppercase;
-            opacity: .8;
+            opacity: .6;
             transition: opacity .3s ease;
         }
+        .hero-cue span { font-size: 10px !important; letter-spacing: .12em; }
         .hero-cue:hover { opacity: 1; }
         .hero-cue svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 1.5; }
 
@@ -556,7 +565,6 @@
         .home-filters .filter-btn:hover { opacity: .75; }
         .home-filters .filter-btn.active {
             opacity: 1;
-            font-weight: 500 !important;
             text-decoration: underline;
             text-decoration-thickness: 1px;
             text-underline-offset: 5px;
@@ -625,18 +633,17 @@
             line-height: 1.15;
             color: #fff;
         }
-        .player-name {
-            font-size: 19px !important;
-            font-weight: 500 !important;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-        }
+        /* Title line: name and subtitle share one size, all caps;
+           same face too (the bold face is condensed), so the name stands out by brightness. */
+        .player-name,
         .player-sub {
             font-size: 14px !important;
-            font-weight: 400 !important;
-            letter-spacing: .03em;
-            opacity: .72;
+            letter-spacing: .1em;
+            text-transform: uppercase;
         }
+        .player-name,
+        .player-sub { font-weight: 400 !important; }
+        .player-sub { opacity: .6; }
         .player-sub:empty { display: none; }
         .player-info { flex: 1 1 0; min-width: 0; }
         .player-laurels {
@@ -650,10 +657,11 @@
         }
         .player-laurels img { height: 56px; width: auto; display: block; opacity: .9; }
         .player-meta {
-            margin: 7px 0 0;
-            font-size: 11.5px !important;
+            margin: 8px 0 0;
+            font-size: 11px !important;
             font-weight: 400 !important;
-            letter-spacing: .04em;
+            letter-spacing: .12em;
+            text-transform: uppercase;
             line-height: 1.4;
             opacity: .6;
             color: #fff;
@@ -678,8 +686,10 @@
             padding: 60px 24px 26px;
             background: linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,0));
         }
-        .player-play { font-size: 14px !important; letter-spacing: .5px; min-width: 44px; text-align: left; }
-        .player-time { font-size: 13px !important; letter-spacing: .5px; font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
+        .player-play,
+        .player-time { font-size: 11px !important; letter-spacing: .08em; line-height: 1.4 !important; text-transform: uppercase; }
+        .player-play { min-width: 44px; text-align: left; }
+        .player-time { font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
         .player-mute, .player-fs { width: 22px; height: 22px; display: grid; place-items: center; }
         .player-mute svg, .player-fs svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.4; }
         .player-mute polygon { fill: #fff; stroke: none; }
@@ -718,9 +728,9 @@
 
         @media (max-width: 768px) {
             .player-top { padding: 20px 20px 50px; }
-            .player-name { font-size: 16px !important; }
-            .player-sub { font-size: 12.5px !important; }
-            .player-meta { font-size: 11px !important; margin-top: 6px; }
+            .player-name,
+            .player-sub { font-size: 12px !important; }
+            .player-meta { font-size: 10px !important; margin-top: 6px; }
             .player-top { flex-wrap: wrap; }
             .player-laurels {
                 position: static;
