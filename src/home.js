@@ -292,6 +292,20 @@
             return true;
         }
 
+        // YouTube: its own player and controls inside the pop-up; the Vimeo path below is untouched.
+        if (d.youtubeId) {
+            const yt = document.createElement('iframe');
+            yt.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.youtubeId)}?autoplay=1&rel=0&playsinline=1`;
+            yt.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+            yt.allowFullscreen = true;
+            yt.title = d.title;
+            frame.replaceChildren(yt);
+            modal.classList.add('is-native');
+            show(slug, d, push);
+            setPlayingState(false); // keeps the title and X on screen
+            return true;
+        }
+
         playBtn.textContent = 'Pause';
         timeEl.textContent = '0:00';
         scrub.value = 0; setRangeFill(scrub, 0);
@@ -347,7 +361,7 @@
         if (player) { player.destroy().catch(() => {}); player = null; }
         frame.replaceChildren();
         if (gallery) gallery.close();
-        modal.classList.remove('is-open', 'ui-hidden', 'is-muted');
+        modal.classList.remove('is-open', 'ui-hidden', 'is-muted', 'is-native');
         modal.setAttribute('aria-hidden', 'true');
         document.documentElement.classList.remove('player-open');
         document.title = baseTitle;
@@ -369,7 +383,7 @@
     // Intercept clicks on hero titles and grid cards (plain left-clicks only).
     document.addEventListener('click', (e) => {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        const a = e.target.closest('.hero-list a, .project-grid a.project-card');
+        const a = e.target.closest('.hero-list a, .project-grid a.project-card, .archive-list a.archive-row');
         if (!a) return;
         const m = a.getAttribute('href').match(/^\/work\/([^/]+)\/?$/);
         if (!m || !DATA[m[1]]) return; // projects with neither a film nor stills keep their own page

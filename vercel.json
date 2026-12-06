@@ -27,14 +27,9 @@
       "permanent": true
     },
     {
-      "source": "/archive",
-      "destination": "/",
-      "permanent": false
-    },
-    {
       "source": "/archive.html",
-      "destination": "/",
-      "permanent": false
+      "destination": "/archive/",
+      "permanent": true
     }
   ],
   "headers": [

@@ -241,3 +241,6 @@
             .player-controls { gap: 14px; padding: 50px 16px calc(16px + env(safe-area-inset-bottom)); }
             .player-volume { display: none; }
         }
+/* YouTube films use YouTube's own controls */
+.player-modal.is-native .player-controls,
+.player-modal.is-native .player-hit { display: none !important; }

@@ -66,6 +66,16 @@ hideHamburger: false
             allowfullscreen>
         </iframe>
     </div>
+    {% elif project.youtubeId %}
+    <!-- Video Player (YouTube) -->
+    <div class="video-wrapper">
+        <iframe
+            src="https://www.youtube-nocookie.com/embed/{{ project.youtubeId }}?autoplay=1&rel=0&playsinline=1"
+            frameborder="0"
+            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+            allowfullscreen>
+        </iframe>
+    </div>
     {% endif %}
 
     <!-- Project Details Below Video -->
