@@ -50,7 +50,7 @@ module.exports = function(eleventyConfig) {
           workLocation: { "@type": "Place", name: "New York City" },
           knowsAbout: ["Cinematography", "Director of Photography", "Feature films", "Documentary", "Commercials", "Music videos"],
           memberOf: { "@type": "Organization", name: "International Cinematographers Guild, IATSE Local 600" },
-          sameAs: [site.social.instagram]
+          sameAs: [site.social.instagram, site.social.imdb].filter(Boolean)
         },
         {
           "@type": "WebSite",
