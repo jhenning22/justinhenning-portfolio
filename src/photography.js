@@ -35,7 +35,7 @@
         viewer.open(images, { title, start, fill: true });
         history.pushState({ photo: start }, '');
         pushed = true;
-        closeBtn.focus({ preventScroll: true });
+        closeBtn.focus({ preventScroll: true, focusVisible: false });
     };
 
     const teardown = () => {

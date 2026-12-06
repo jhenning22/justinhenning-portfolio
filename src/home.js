@@ -264,7 +264,7 @@
         document.title = `${d.title} — Justin Henning`;
         if (push) history.pushState({ player: slug }, '', `/work/${slug}/`);
         historyPushed = true;
-        closeBtn.focus({ preventScroll: true });
+        closeBtn.focus({ preventScroll: true, focusVisible: false });
     };
 
     /* ---------- Gallery mode (stills, until a film is available): see gallery-viewer.js ---------- */

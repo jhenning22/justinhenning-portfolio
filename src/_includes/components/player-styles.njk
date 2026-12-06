@@ -244,3 +244,6 @@
 /* YouTube films use YouTube's own controls */
 .player-modal.is-native .player-controls,
 .player-modal.is-native .player-hit { display: none !important; }
+/* Focus: no browser-blue box when the pop-up opens; a quiet ring only for keyboard (Tab) users */
+.player-modal button:focus { outline: none; }
+.player-modal button:focus-visible { outline: 1px solid rgba(232,232,232,.6); outline-offset: 4px; }
