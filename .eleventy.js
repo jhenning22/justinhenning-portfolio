@@ -81,6 +81,27 @@ module.exports = function(eleventyConfig) {
     return Image.generateHTML(metadata, imageAttributes);
   });
 
+  // Photography: one photo in a collection grid. Output names carry the collection
+  // (new-york-street-01-640w.webp) so files named 01.jpg in different folders never clash.
+  // data-full is the largest WebP, used by the pop-up viewer.
+  eleventyConfig.addNunjucksAsyncShortcode("photo", async function(p, index, alt, eager = false) {
+    const metadata = await Image(path.join(__dirname, "src", p.src), {
+      widths: [640, 1280, 1920],
+      formats: ["avif", "webp", "jpeg"],
+      outputDir: "./_site/media/optimized/photography/",
+      urlPath: "/media/optimized/photography/",
+      filenameFormat: (id, src, width, format) => `${p.slug}-${path.basename(src, path.extname(src))}-${width}w.${format}`
+    });
+    const full = metadata.webp[metadata.webp.length - 1];
+    const picture = Image.generateHTML(metadata, {
+      alt,
+      sizes: "(max-width: 768px) 100vw, 40vw",
+      loading: eager ? "eager" : "lazy",
+      decoding: "async"
+    });
+    return `<button class="photo" type="button" data-index="${index}" data-full="${full.url}" data-ar="${full.width / full.height}" aria-label="Open photo ${index + 1}">${picture}</button>`;
+  });
+
   // Simple image shortcode for thumbnails (background-image style)
   eleventyConfig.addNunjucksAsyncShortcode("optimizedImage", async function(src, width = 1280) {
     let inputPath = path.join(__dirname, "src", src);
@@ -130,6 +151,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/script.js");
   eleventyConfig.addPassthroughCopy("src/work-script.js");
   eleventyConfig.addPassthroughCopy("src/home.js");
+  eleventyConfig.addPassthroughCopy("src/gallery-viewer.js");
+  eleventyConfig.addPassthroughCopy("src/photography.js");
   eleventyConfig.addPassthroughCopy("src/media/hero");
   eleventyConfig.addPassthroughCopy("src/media/laurels");
 

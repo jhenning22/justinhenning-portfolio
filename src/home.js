@@ -265,78 +265,8 @@
         closeBtn.focus({ preventScroll: true });
     };
 
-    /* ---------- Gallery mode (stills, until a film is available) ---------- */
-    const prevBtn = modal.querySelector('.player-prev');
-    const nextBtn = modal.querySelector('.player-next');
-    const countEl = modal.querySelector('.player-count');
-    const arrowPrev = modal.querySelector('.player-arrow-prev');
-    const arrowNext = modal.querySelector('.player-arrow-next');
-    let track = null;
-    let slideCount = 0;
-    let slideIdx = 0;
-    const pad = (n) => String(n).padStart(2, '0');
-
-    const updateGalleryUI = () => {
-        countEl.textContent = `${pad(slideIdx + 1)} / ${pad(slideCount)}`;
-        prevBtn.disabled = arrowPrev.disabled = slideIdx === 0;
-        nextBtn.disabled = arrowNext.disabled = slideIdx === slideCount - 1;
-    };
-    const goTo = (i, smooth = true) => {
-        if (!track) return;
-        slideIdx = Math.max(0, Math.min(slideCount - 1, i));
-        track.scrollTo({ left: slideIdx * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
-        updateGalleryUI();
-    };
-
-    const openGallery = (images, title) => {
-        modal.classList.add('is-gallery');
-        track = document.createElement('div');
-        track.className = 'player-gallery';
-        track.tabIndex = -1;
-        images.forEach((src, i) => {
-            const fig = document.createElement('figure');
-            const img = document.createElement('img');
-            img.src = src;
-            img.alt = `${title} — still ${i + 1}`;
-            img.decoding = 'async';
-            img.draggable = false;
-            if (i > 1) img.loading = 'lazy';
-            if (i === 0) img.addEventListener('load', () => {
-                if (img.naturalWidth && img.naturalHeight) modal.style.setProperty('--ar', img.naturalWidth / img.naturalHeight);
-            }, { once: true });
-            fig.appendChild(img);
-            track.appendChild(fig);
-        });
-        frame.replaceChildren(track);
-        slideCount = images.length;
-        slideIdx = 0;
-        updateGalleryUI();
-
-        // Keep the counter in step with swipes and trackpad scrolling.
-        let raf = 0;
-        track.addEventListener('scroll', () => {
-            cancelAnimationFrame(raf);
-            raf = requestAnimationFrame(() => {
-                const i = Math.round(track.scrollLeft / track.clientWidth);
-                if (i !== slideIdx) { slideIdx = i; updateGalleryUI(); }
-            });
-        }, { passive: true });
-        // A mouse wheel (vertical) steps one image at a time.
-        let wheelLock = 0;
-        track.addEventListener('wheel', (e) => {
-            if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; // trackpad sideways swipe scrolls natively
-            e.preventDefault();
-            const now = Date.now();
-            if (now < wheelLock) return;
-            wheelLock = now + 450;
-            goTo(slideIdx + (e.deltaY > 0 ? 1 : -1));
-        }, { passive: false });
-    };
-    // Re-align after a resize or rotation so the current still stays centred.
-    window.addEventListener('resize', () => { if (track) goTo(slideIdx, false); });
-
-    [prevBtn, arrowPrev].forEach((b) => b.addEventListener('click', () => goTo(slideIdx - 1)));
-    [nextBtn, arrowNext].forEach((b) => b.addEventListener('click', () => goTo(slideIdx + 1)));
+    /* ---------- Gallery mode (stills, until a film is available): see gallery-viewer.js ---------- */
+    const gallery = window.GalleryViewer ? window.GalleryViewer(modal) : null;
 
     const open = async (slug, { push = true } = {}) => {
         const d = DATA[slug];
@@ -355,8 +285,8 @@
         }));
         modal.style.setProperty('--ar', 16 / 9);
 
-        if (d.gallery) {
-            openGallery(d.gallery, d.title);
+        if (d.gallery && gallery) {
+            gallery.open(d.gallery, { title: d.title });
             show(slug, d, push);
             setPlayingState(false); // keeps the UI on screen
             return true;
@@ -416,8 +346,8 @@
         if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
         if (player) { player.destroy().catch(() => {}); player = null; }
         frame.replaceChildren();
-        track = null;
-        modal.classList.remove('is-open', 'ui-hidden', 'is-muted', 'is-gallery');
+        if (gallery) gallery.close();
+        modal.classList.remove('is-open', 'ui-hidden', 'is-muted');
         modal.setAttribute('aria-hidden', 'true');
         document.documentElement.classList.remove('player-open');
         document.title = baseTitle;
@@ -498,9 +428,7 @@
     document.addEventListener('keydown', (e) => {
         if (!isOpen()) return;
         if (e.key === 'Escape' && !document.fullscreenElement) { e.preventDefault(); close(); }
-        else if (track && e.key === 'ArrowLeft') { e.preventDefault(); goTo(slideIdx - 1); }
-        else if (track && e.key === 'ArrowRight') { e.preventDefault(); goTo(slideIdx + 1); }
-        else if (track) { /* no video controls in gallery mode */ }
+        else if (gallery && gallery.isActive()) { /* arrows handled by gallery-viewer.js; no video controls */ }
         else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); playBtn.click(); }
         showUI();
     });

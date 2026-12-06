@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="canonical" href="https://justinhenning.com{{ page.url }}">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/Tonka-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/Tonka-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/photography-style.css?v=3">
+    <style>
+        {% include "components/player-styles.njk" %}
+    </style>
+</head>
+<body class="photo-site">
+    {# The landing page shows the Selected photos; collection pages set `collection` via pagination #}
+    {% set collection = collection or photoCollections.selected %}
+    {# Collections, in menu order: Selected first, then one per folder #}
+    {% set menu = [photoCollections.selected] %}
+    {% for c in photoCollections.collections %}{% set _ = menu.push(c) %}{% endfor %}
+
+    {# Same header as the film side; its last link leads back to Cinematography #}
+    <header class="photo-header">
+        <a class="photo-mark" href="/photography/">
+            <span class="name">Justin Henning</span>
+            <span class="role">Photographer</span>
+        </a>
+        <nav class="photo-header-nav" aria-label="Site">
+            <a href="/#about">About</a>
+            <a href="/#contact">Contact</a>
+            <a href="/">Cinematography</a>
+        </nav>
+        <button class="photo-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="photoNav">
+            <span></span><span></span>
+        </button>
+    </header>
+
+    <aside class="photo-side">
+        <nav class="photo-nav" id="photoNav" aria-label="Photography">
+            <ul class="photo-nav-collections">
+                {% for c in menu %}
+                <li><a href="/photography/{% if c.slug != 'selected' %}{{ c.slug }}/{% endif %}"{% if c.slug == collection.slug %} class="active" aria-current="page"{% endif %}>{{ c.title }}</a></li>
+                {% endfor %}
+            </ul>
+            {# Phone menu only: the header links move into the sheet #}
+            <ul class="photo-nav-site">
+                <li><a href="/#about">About</a></li>
+                <li><a href="/#contact">Contact</a></li>
+                <li><a href="/">Cinematography</a></li>
+            </ul>
+            <div class="photo-nav-foot">
+                <a href="https://www.instagram.com/justinthenning/" target="_blank" rel="noopener">Instagram</a>
+                <p>&copy; Justin Henning</p>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="photo-main">
+        <h1 class="visually-hidden">{{ collection.title }} — Photography by Justin Henning</h1>
+        <div class="photo-grid">
+            {% for p in collection.photos %}
+            {% photo p, loop.index0, collection.title + " — photograph " + loop.index, loop.index0 < 2 %}
+            {% endfor %}
+        </div>
+    </main>
+
+    {% include "components/player-modal.njk" %}
+
+    <script type="application/json" id="photoData">{{ { title: collection.title } | dump | safe }}</script>
+    <script src="/gallery-viewer.js?v=2"></script>
+    <script src="/photography.js?v=2"></script>
+</body>
+</html>

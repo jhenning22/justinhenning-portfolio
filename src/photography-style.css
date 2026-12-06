@@ -1,222 +1,158 @@
-/* Photography Page Specific Styles */
+/* ===== Photography: its own section =====
+   Same type, colours and spacing as the film side: Tonka, 12px caps at .14em,
+   soft white #e8e8e8 on black, 28px margins. */
 
-/* Override main margin from index page hero section */
-main {
-    margin-top: 0 !important;
-}
-
-/* Prevent project card styles from affecting photography */
-.photography-grid * {
-    aspect-ratio: unset !important;
-}
-
-.photography-grid img,
-.photography-grid video {
-    object-fit: initial !important;
-    position: static !important;
-}
-
-.page-title {
-    text-align: center;
-    padding: 140px 32px 60px;
-}
-
-.page-title h2 {
+@font-face {
+    font-family: 'Tonka';
+    src: url('/fonts/Tonka-Regular.woff2') format('woff2'), url('/fonts/Tonka-Regular.woff') format('woff');
     font-weight: 400;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    opacity: 0.8;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Tonka';
+    src: url('/fonts/Tonka-SemiBold.woff2') format('woff2'), url('/fonts/Tonka-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-display: swap;
 }
 
-.photography-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    padding: 0 32px 80px;
-    max-width: 1400px;
-    margin: 0 auto;
-}
-
-.photo-item {
-    position: relative;
-    overflow: hidden;
-    line-height: 0;
-}
-
-.photo-item img {
-    width: 100%;
-    height: auto;
-    display: block;
-    vertical-align: top;
-    cursor: pointer;
-    transition: opacity 0.3s ease;
-}
-
-.photo-item img:hover {
-    opacity: 0.9;
-}
-
-/* Lightbox Styles */
-.lightbox {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.95);
-    z-index: 10000;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.lightbox.active {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 1;
-}
-
-.lightbox-content {
-    position: relative;
-    max-width: 90vw;
-    max-height: 90vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.lightbox-image {
-    max-width: 100%;
-    max-height: 90vh;
-    object-fit: contain;
-    display: block;
-}
-
-.lightbox-close {
-    position: fixed;
-    top: 32px;
-    right: 32px;
-    width: 40px;
-    height: 40px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    z-index: 10001;
-    padding: 0;
-}
-
-.lightbox-close::before,
-.lightbox-close::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 30px;
-    height: 2px;
-    background: #fff;
-    transform-origin: center;
-}
-
-.lightbox-close::before {
-    transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.lightbox-close::after {
-    transform: translate(-50%, -50%) rotate(-45deg);
-}
-
-.lightbox-close:hover::before,
-.lightbox-close:hover::after {
-    background: rgba(255, 255, 255, 0.7);
-}
-
-.lightbox-nav {
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 60px;
-    height: 60px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    z-index: 10001;
-    padding: 0;
-}
-
-.lightbox-prev {
-    left: 32px;
-}
-
-.lightbox-next {
-    right: 32px;
-}
-
-.lightbox-nav::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 20px;
-    height: 20px;
-    border-top: 2px solid #fff;
-    border-left: 2px solid #fff;
-}
-
-.lightbox-prev::before {
-    transform: translate(-30%, -50%) rotate(-45deg);
-}
-
-.lightbox-next::before {
-    transform: translate(-70%, -50%) rotate(135deg);
-}
-
-.lightbox-nav:hover::before {
-    border-color: rgba(255, 255, 255, 0.7);
-}
-
-/* Counter */
-.lightbox-counter {
-    position: fixed;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #fff;
+:root { --bg: #000; --fg: #e8e8e8; --side: 260px; --gap: 28px; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body {
+    font-family: 'Tonka', sans-serif;
     font-size: 12px;
-    letter-spacing: 0.1em;
-    z-index: 10001;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+.visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* Responsive */
-@media screen and (max-width: 768px) {
-    .page-title {
-        padding: 120px 20px 40px;
-    }
+/* ---------- Header: same as the film side ---------- */
+.photo-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 26.5px var(--gap) 20px;
+    background: var(--bg);
+}
+.photo-mark { display: flex; align-items: baseline; gap: 16px; white-space: nowrap; }
+.photo-mark .name,
+.photo-mark .role,
+.photo-header-nav a,
+.photo-nav a,
+.photo-nav-foot p {
+    font-size: 12px;
+    letter-spacing: .14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+.photo-mark .name { font-weight: 600; }
+.photo-mark .role { opacity: .75; }
+.photo-header-nav { display: flex; gap: 28px; }
+.photo-header-nav a { transition: opacity .2s ease; }
+.photo-header-nav a:hover { opacity: .75; }
 
-    .photography-grid {
-        padding: 0 20px 60px;
-        gap: 20px;
-    }
+/* ---------- Collections column ---------- */
+.photo-side {
+    position: fixed;
+    top: 70px; left: 0; bottom: 0;
+    width: var(--side);
+    padding: 24px var(--gap) 28px;
+    z-index: 10;
+}
+.photo-nav { height: 100%; display: flex; flex-direction: column; }
+.photo-nav ul { display: flex; flex-direction: column; gap: 12px; }
+.photo-nav-site { display: none !important; }
+.photo-nav a { opacity: .75; transition: opacity .2s ease; }
+.photo-nav a:hover,
+.photo-nav a.active { opacity: 1; }
+.photo-nav a.active {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+}
+.photo-nav-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.photo-nav-foot p { margin: 0; opacity: .5; font-size: 10px; }
 
-    .lightbox-close {
-        top: 20px;
-        right: 20px;
-    }
+/* ---------- Photos ---------- */
+.photo-main { margin-left: var(--side); padding: 94px var(--gap) 96px 0; }
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+    max-width: 1400px;
+}
+.photo {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #0b0b0b;
+    cursor: zoom-in;
+}
+.photo picture, .photo img { display: block; width: 100%; height: auto; }
+.photo img { transition: opacity .3s ease; }
+.photo:hover img { opacity: .85; }
+.photo:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
 
-    .lightbox-nav {
-        width: 50px;
-        height: 50px;
-    }
+/* The film site's pop-up hides the page chrome behind it */
+html.player-open, html.player-open body { overflow: hidden; }
 
-    .lightbox-prev {
-        left: 20px;
+/* ---------- Phones: header + menu sheet, one column ---------- */
+.photo-menu-btn { display: none; }
+@media (max-width: 768px) {
+    .photo-header { padding: 16px 20px; align-items: center; }
+    .photo-mark { gap: 12px; }
+    .photo-mark .name, .photo-mark .role { letter-spacing: .1em; }
+    .photo-header-nav { display: none; }
+    .photo-menu-btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        width: 32px; height: 24px;
+        margin-right: -6px;
+        padding: 0 6px;
+        background: none; border: 0; cursor: pointer;
     }
+    .photo-menu-btn span { display: block; height: 1px; background: var(--fg); transition: transform .3s ease; }
+    body.menu-open .photo-menu-btn span:first-child { transform: translateY(3.5px) rotate(45deg); }
+    body.menu-open .photo-menu-btn span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
 
-    .lightbox-next {
-        right: 20px;
+    /* The collections column becomes the same translucent sheet as the film site's menu */
+    .photo-side {
+        inset: 0;
+        width: auto;
+        padding: 96px 20px calc(32px + env(safe-area-inset-bottom));
+        text-align: center;
+        background: rgba(0, 0, 0, .82);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .3s ease, visibility 0s linear .3s;
     }
+    body.menu-open .photo-side { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+    .photo-nav { align-items: center; }
+    .photo-nav ul { gap: 0; }
+    .photo-nav a { display: block; padding: 15px 24px; }
+    .photo-nav-site { display: flex !important; margin-top: 18px; padding-top: 18px; position: relative; }
+    .photo-nav-site::before {
+        content: ''; position: absolute; top: 0; left: 50%;
+        width: 32px; height: 1px; margin-left: -16px;
+        background: rgba(255, 255, 255, .25);
+    }
+    .photo-nav-foot { align-items: center; }
 
-    .lightbox-counter {
-        bottom: 20px;
-    }
+    .photo-main { margin-left: 0; padding: 64px 20px 64px; }
+    .photo-grid { grid-template-columns: 1fr; gap: 20px; }
+    .photo:hover img { opacity: 1; }
 }

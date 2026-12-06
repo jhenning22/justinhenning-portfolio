@@ -1,0 +1,11 @@
+---
+layout: layouts/photography.njk
+pagination:
+  data: photoCollections.collections
+  size: 1
+  alias: collection
+permalink: "/photography/{{ collection.slug }}/"
+eleventyComputed:
+  title: "{{ collection.title }} — Photography — Justin Henning"
+  description: "{{ collection.title }}: photography by cinematographer Justin Henning."
+---

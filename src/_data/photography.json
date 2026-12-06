@@ -1,0 +1,19 @@
+{
+  "_howto": "One folder per collection in src/media/photography/<slug>/. Photos show in filename order (01.jpg, 02.jpg ...). List collections here in menu order. 'selected' picks the photos for the Photography landing page, as '<slug>/<file>'.",
+  "collections": [
+    {
+      "slug": "new-york-street",
+      "title": "New York Street"
+    }
+  ],
+  "selected": [
+    "new-york-street/01.jpg",
+    "new-york-street/02.jpg",
+    "new-york-street/05.jpg",
+    "new-york-street/08.jpg",
+    "new-york-street/12.jpg",
+    "new-york-street/14.jpg",
+    "new-york-street/17.jpg",
+    "new-york-street/20.jpg"
+  ]
+}

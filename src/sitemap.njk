@@ -8,8 +8,13 @@ eleventyExcludeFromCollections: true
     <loc>https://justinhenning.com/</loc>
   </url>
   <url>
-    <loc>https://justinhenning.com/photography.html</loc>
+    <loc>https://justinhenning.com/photography/</loc>
   </url>
+  {%- for c in photoCollections.collections %}
+  <url>
+    <loc>https://justinhenning.com/photography/{{ c.slug }}/</loc>
+  </url>
+  {%- endfor %}
   {%- for project in projects.projects %}
   {%- if project.active %}
   <url>

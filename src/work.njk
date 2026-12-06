@@ -104,49 +104,9 @@ heroProjects:
 
 </main>
 
-<!-- Pop-up full-screen player (Vimeo, custom controls) -->
-<div class="player-modal" id="playerModal" role="dialog" aria-modal="true" aria-label="Video player" aria-hidden="true">
-    <div class="player-stage">
-        <div class="player-frame"></div>
-        <div class="player-hit"></div>
-        <button class="player-arrow player-arrow-prev" type="button" aria-label="Previous image">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"></polyline></svg>
-        </button>
-        <button class="player-arrow player-arrow-next" type="button" aria-label="Next image">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"></polyline></svg>
-        </button>
-    </div>
-    <div class="player-ui">
-        <div class="player-top">
-            <div class="player-info">
-                <h2 class="player-title"><span class="player-name"></span> <span class="player-sub"></span></h2>
-                <p class="player-meta"></p>
-            </div>
-            <div class="player-laurels" aria-label="Awards and selections"></div>
-            <button class="player-close" type="button" aria-label="Close video">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
-            </button>
-        </div>
-        <div class="player-controls">
-            <button class="player-play" type="button">Pause</button>
-            <input class="player-scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek">
-            <button class="player-mute" type="button" aria-label="Mute">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="4,9 8,9 13,5 13,19 8,15 4,15"></polygon><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7"></path><path class="wave" d="M19 6a8.5 8.5 0 0 1 0 12"></path><line class="slash" x1="16" y1="9" x2="22" y2="15"></line><line class="slash" x1="22" y1="9" x2="16" y2="15"></line></svg>
-            </button>
-            <input class="player-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
-            <span class="player-time">0:00</span>
-            <div class="player-gallery-nav">
-                <button class="player-prev" type="button">Prev</button>
-                <span class="player-count" aria-live="polite"></span>
-                <button class="player-next" type="button">Next</button>
-            </div>
-            <button class="player-fs" type="button" aria-label="Fullscreen">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4,9 4,4 9,4"></polyline><polyline points="15,4 20,4 20,9"></polyline><polyline points="20,15 20,20 15,20"></polyline><polyline points="9,20 4,20 4,15"></polyline></svg>
-            </button>
-        </div>
-    </div>
-</div>
+{% include "components/player-modal.njk" %}
 
 <script type="application/json" id="playerData">{{ projects.projects | playerData | safe }}</script>
 <script src="/work-script.js?v=7"></script>
-<script src="/home.js?v=7"></script>
+<script src="/gallery-viewer.js?v=2"></script>
+<script src="/home.js?v=8"></script>

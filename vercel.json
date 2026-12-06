@@ -2,6 +2,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/photography.html",
+      "destination": "/photography/",
+      "permanent": true
+    },
+    {
       "source": "/work",
       "destination": "/",
       "permanent": true
