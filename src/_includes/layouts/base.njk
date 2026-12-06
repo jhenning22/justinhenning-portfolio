@@ -134,8 +134,11 @@
         .project-info .project-title { padding-left: 0 !important; }
         .project-info h3::before { content: none !important; }
         .project-info .project-title p { margin-left: 8px !important; }
-        /* A playing preview shows whether it was started by hover or by touch autoplay */
-        .project-video.loaded { opacity: 1 !important; }
+        /* Gallery previews: the clip stays visible under the thumbnail (iOS will not
+           autoplay a hidden video); the thumbnail fades out while the clip plays. */
+        .project-video { opacity: 1 !important; z-index: 1 !important; }
+        .project-image { z-index: 2 !important; transition: opacity .25s ease !important; }
+        .project-card.is-playing .project-image { opacity: 0 !important; }
 
         /* ===== Mobile menu: translucent sheet, two centered groups ===== */
         @media (max-width: 768px) {
@@ -362,8 +365,11 @@
             object-fit: cover;
             display: block;
         }
-        .hero-layer video { opacity: 0; transition: opacity .4s ease; }
-        .hero-layer.video-ready video { opacity: 1; }
+        /* The clip stays visible underneath (iOS will not autoplay a hidden video);
+           the still sits on top and fades out once the clip is playing. */
+        .hero-layer video { z-index: 0; }
+        .hero-layer img { z-index: 1; transition: opacity .4s ease; }
+        .hero-layer.video-ready img { opacity: 0; }
         .hero-overlay {
             position: absolute;
             inset: 0;

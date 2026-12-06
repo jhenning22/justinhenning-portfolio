@@ -118,14 +118,19 @@ function playCard(card) {
         video.load();
     }
     video.muted = true;
+    card.dataset.wantPlay = '1';
     video.play().then(() => {
+        if (!card.dataset.wantPlay) return;
         video.classList.add('loaded');
+        card.classList.add('is-playing');
     }).catch(() => {});
 }
 
 function stopCard(card) {
     const video = card.querySelector('.project-video');
     if (!video) return;
+    delete card.dataset.wantPlay;
+    card.classList.remove('is-playing');
     video.pause();
     try { video.currentTime = 0; } catch (e) {}
     video.classList.remove('loaded');

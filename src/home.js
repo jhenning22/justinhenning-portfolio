@@ -33,7 +33,16 @@
                 v.addEventListener('playing', () => layer.classList.add('video-ready'), { once: true });
             }
             try { v.currentTime = 0; } catch (e) {}
-            v.play().catch(() => {});
+            v.muted = true;
+            // iOS can refuse play() while the layer is still fading in: retry a few times.
+            const attempt = (n) => {
+                v.play().catch(() => {
+                    if (n < 4) setTimeout(() => {
+                        if (layer.classList.contains('is-active') && heroVisible && !suspended) attempt(n + 1);
+                    }, 700);
+                });
+            };
+            attempt(0);
         };
 
         const setActive = (i) => {
@@ -61,13 +70,18 @@
             timer = setInterval(() => setActive((idx + 1) % layers.length), ADVANCE_MS);
         };
 
-        links.forEach((a, j) => {
-            const activate = () => { hovering = true; stop(); if (j !== idx) setActive(j); };
-            a.addEventListener('mouseenter', activate);
-            a.addEventListener('focus', activate);
-            a.addEventListener('blur', () => { hovering = false; start(); });
-        });
-        if (list) list.addEventListener('mouseleave', () => { hovering = false; start(); });
+        // Hover-to-preview only where a real pointer can hover. On phones a tap
+        // fires mouseenter with no mouseleave, which would stop auto-advance for good.
+        const canHover = window.matchMedia('(hover: hover)').matches;
+        if (canHover) {
+            links.forEach((a, j) => {
+                const activate = () => { hovering = true; stop(); if (j !== idx) setActive(j); };
+                a.addEventListener('mouseenter', activate);
+                a.addEventListener('focus', activate);
+                a.addEventListener('blur', () => { hovering = false; start(); });
+            });
+            if (list) list.addEventListener('mouseleave', () => { hovering = false; start(); });
+        }
 
         // Remaining stills load after the page is done.
         window.addEventListener('load', () => {
@@ -158,6 +172,7 @@
         };
         heroApi.resume = () => {
             suspended = false;
+            if (!canHover) hovering = false;
             if (heroVisible) { playLayer(layers[idx]); start(); }
         };
 
