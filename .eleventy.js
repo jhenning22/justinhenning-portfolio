@@ -10,20 +10,23 @@ module.exports = function(eleventyConfig) {
   });
 
   // Compact per-project data for the homepage pop-up player and hero credits:
-  // { slug: { vimeoId, title, subtitle, category, director, year } }
+  // { slug: { vimeoId | gallery, title, subtitle, category, director, year, laurels } }
+  // Projects with no film yet (e.g. Handle With Care) open their stills as a gallery instead.
   eleventyConfig.addFilter("playerData", function(projects) {
     const strip = (s) => String(s || "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim();
     const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
     const out = {};
     for (const p of projects) {
-      if (!p.active || !p.vimeoId) continue;
+      const gallery = !p.vimeoId && Array.isArray(p.galleryImages) && p.galleryImages.length ? p.galleryImages : null;
+      if (!p.active || (!p.vimeoId && !gallery)) continue;
       const details = [...(p.detailsLeft || []), ...(p.detailsRight || [])];
       const director = details.find((d) => /direct/i.test(d[0]));
       const yearRow = details.find((d) => /^(year|release)$/i.test(d[0]));
       const premiere = details.find((d) => /premiere/i.test(d[0]));
       const yearMatch = premiere && strip(premiere[1]).match(/\b(19|20)\d\d\b/);
       out[p.slug] = {
-        vimeoId: p.vimeoId,
+        vimeoId: p.vimeoId || null,
+        gallery: gallery || undefined,
         title: strip(p.title),
         subtitle: strip(p.subtitle) || cap(p.category),
         category: p.category,

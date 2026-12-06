@@ -109,6 +109,12 @@ heroProjects:
     <div class="player-stage">
         <div class="player-frame"></div>
         <div class="player-hit"></div>
+        <button class="player-arrow player-arrow-prev" type="button" aria-label="Previous image">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"></polyline></svg>
+        </button>
+        <button class="player-arrow player-arrow-next" type="button" aria-label="Next image">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"></polyline></svg>
+        </button>
     </div>
     <div class="player-ui">
         <div class="player-top">
@@ -129,6 +135,11 @@ heroProjects:
             </button>
             <input class="player-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
             <span class="player-time">0:00</span>
+            <div class="player-gallery-nav">
+                <button class="player-prev" type="button">Prev</button>
+                <span class="player-count" aria-live="polite"></span>
+                <button class="player-next" type="button">Next</button>
+            </div>
             <button class="player-fs" type="button" aria-label="Fullscreen">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4,9 4,4 9,4"></polyline><polyline points="15,4 20,4 20,9"></polyline><polyline points="20,15 20,20 15,20"></polyline><polyline points="9,20 4,20 4,15"></polyline></svg>
             </button>
@@ -138,4 +149,4 @@ heroProjects:
 
 <script type="application/json" id="playerData">{{ projects.projects | playerData | safe }}</script>
 <script src="/work-script.js?v=7"></script>
-<script src="/home.js?v=6"></script>
+<script src="/home.js?v=7"></script>

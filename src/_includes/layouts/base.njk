@@ -106,7 +106,7 @@
            11px  navigation + titles (caps)                    tracking .08em, line-height 1.4
            10px  labels / metadata (caps)                      tracking .12em
            Weight: SemiBold for the name only; Regular elsewhere.
-           Opacity: 1 (primary), .75 (secondary), .5 (inactive). Text colour: soft white #e8e8e8.
+           Opacity: 1 (primary, selected), .75 (secondary, unselected filters). Text colour: soft white #e8e8e8.
         */
         .header-center h1 .name {
             font-size: 12px !important;
@@ -215,7 +215,7 @@
             }
             .mobile-menu-btn:hover { opacity: 1 !important; }
             .mobile-menu-btn:active { opacity: .5 !important; }
-            .mobile-menu-filters:has(.active) .mobile-menu-btn:not(.active) { opacity: .5; }
+            .mobile-menu-filters:has(.active) .mobile-menu-btn:not(.active) { opacity: .75; }
             .mobile-menu-filters .mobile-menu-btn.active {
                 opacity: 1;
                 text-decoration: underline;
@@ -569,16 +569,16 @@
             scroll-margin-top: 60px;
         }
         .home-filters .filter-btn {
-            font-size: 11px !important;
-            letter-spacing: .08em !important;
+            font-size: 12px !important;
+            letter-spacing: .14em !important;
             line-height: 1.4 !important;
             text-transform: uppercase;
             color: var(--fg);
             text-decoration: none;
-            opacity: .5;
+            opacity: .75;
             transition: opacity .2s ease;
         }
-        .home-filters .filter-btn:hover { opacity: .75; }
+        .home-filters .filter-btn:hover { opacity: 1; }
         .home-filters .filter-btn.active {
             opacity: 1;
             text-decoration: underline;
@@ -649,15 +649,15 @@
             line-height: 1.15;
             color: #e8e8e8;
         }
-        /* Title line: name and subtitle share one size, all caps;
-           same face too (the bold face is condensed), so the name stands out by brightness. */
+        /* Player text follows the header line: 12px caps, .14em;
+           project name in SemiBold (like the name in the header), the rest Regular at .75. */
         .player-name,
         .player-sub {
-            font-size: 14px !important;
-            letter-spacing: .1em;
+            font-size: 12px !important;
+            letter-spacing: .14em;
             text-transform: uppercase;
         }
-        .player-name,
+        .player-name { font-weight: 600 !important; }
         .player-sub { font-weight: 400 !important; }
         .player-sub { opacity: .75; }
         .player-sub:empty { display: none; }
@@ -674,9 +674,9 @@
         .player-laurels img { height: 56px; width: auto; display: block; opacity: .9; }
         .player-meta {
             margin: 8px 0 0;
-            font-size: 11px !important;
+            font-size: 12px !important;
             font-weight: 400 !important;
-            letter-spacing: .12em;
+            letter-spacing: .14em;
             text-transform: uppercase;
             line-height: 1.4;
             opacity: .75;
@@ -742,20 +742,82 @@
         .player-modal input[type=range]:active::-webkit-slider-thumb { opacity: 1; }
         .player-modal input[type=range]:hover::-moz-range-thumb { opacity: 1; }
 
+        /* ===== Gallery mode: same pop-up, stills instead of a film ===== */
+        .player-gallery-nav,
+        .player-arrow { display: none; }
+        .player-gallery {
+            width: 100%; height: 100%;
+            display: flex;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            overscroll-behavior-x: contain;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .player-gallery::-webkit-scrollbar { display: none; }
+        .player-gallery figure {
+            flex: 0 0 100%;
+            height: 100%;
+            margin: 0;
+            scroll-snap-align: center;
+            scroll-snap-stop: always;
+        }
+        .player-gallery img { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
+        .player-modal.is-gallery .player-hit,
+        .player-modal.is-gallery .player-play,
+        .player-modal.is-gallery .player-scrub,
+        .player-modal.is-gallery .player-mute,
+        .player-modal.is-gallery .player-volume,
+        .player-modal.is-gallery .player-time,
+        .player-modal.is-gallery .player-fs { display: none !important; }
+        .player-modal.is-gallery .player-gallery-nav {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .player-prev,
+        .player-next,
+        .player-count { font-size: 11px !important; letter-spacing: .08em; line-height: 1.4 !important; text-transform: uppercase; }
+        .player-prev, .player-next { min-width: 44px; padding: 6px 0 !important; }
+        .player-next { text-align: right; }
+        .player-count { font-variant-numeric: tabular-nums; opacity: .75; }
+        .player-prev:disabled, .player-next:disabled { opacity: .3; cursor: default; }
+        /* Side arrows for mouse users; phones swipe */
+        @media (hover: hover) {
+            .player-modal.is-gallery .player-arrow {
+                display: grid;
+                place-items: center;
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 56px; height: 96px;
+                opacity: .75;
+                transition: opacity .2s ease;
+            }
+            .player-modal.is-gallery .player-arrow:hover { opacity: 1; }
+            .player-modal.is-gallery .player-arrow:disabled { opacity: 0; pointer-events: none; }
+            .player-arrow-prev { left: 12px; }
+            .player-arrow-next { right: 12px; }
+            .player-arrow svg { width: 28px; height: 28px; fill: none; stroke: #e8e8e8; stroke-width: 1.2; }
+        }
+
         @media (max-width: 768px) {
             .player-top { padding: 20px 20px 50px; }
             .player-name,
-            .player-sub { font-size: 12px !important; }
-            .player-meta { font-size: 10px !important; margin-top: 6px; }
-            .player-top { flex-wrap: wrap; }
+            .player-sub,
+            .player-meta { letter-spacing: .1em !important; }
+            .player-meta { margin-top: 6px; }
+            /* Laurels sit centred just above the controls on phones, keeping the top clear */
             .player-laurels {
-                position: static;
-                transform: none;
-                order: 3;
-                flex-basis: 100%;
-                justify-content: flex-start;
-                gap: 12px;
-                margin-top: 14px;
+                position: fixed;
+                top: auto;
+                left: 50%;
+                bottom: calc(64px + env(safe-area-inset-bottom));
+                transform: translateX(-50%);
+                justify-content: center;
+                gap: 14px;
             }
             .player-laurels:empty { display: none; }
             .player-laurels img { height: 38px; }
